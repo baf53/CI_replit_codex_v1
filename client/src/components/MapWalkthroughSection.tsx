@@ -15,8 +15,8 @@ const propertyData = {
     {
       type: "Feature" as const,
       properties: {
-        id: "lot-501",
-        name: "501 S Bucy Ave Area",
+        id: "lot-416",
+        name: "416 S Bucy Ave Area",
         district: "West Side Community District",
         income_level: "Moderate",
         housing_type: "Community Development Zone",
@@ -42,7 +42,7 @@ const steps = [
     description: 'Select a property or lot for development or rehab, then instantly review eligibility insights.',
     mapOverlay: (
       <>
-        <h3>501 S Bucy Ave • West Side Community District</h3>
+        <h3>416 S Bucy Ave • West Side Community District</h3>
         <dl className="grid grid-cols-[auto_1fr] gap-2 gap-x-4 m-0">
           <dt className="font-semibold text-primary/75 uppercase text-xs tracking-wider">Income Level</dt>
           <dd className="m-0 font-semibold text-base">
