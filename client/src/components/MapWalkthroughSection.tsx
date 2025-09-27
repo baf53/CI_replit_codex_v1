@@ -8,28 +8,28 @@ const aiIcon = () => (
   </svg>
 );
 
-// Sample property data for demonstration
+// Sample property data for demonstration - Bartlesville, OK area
 const propertyData = {
   type: "FeatureCollection" as const,
   features: [
     {
       type: "Feature" as const,
       properties: {
-        id: "lot-204",
-        name: "Lot #204",
-        district: "East Riverfront District",
+        id: "lot-501",
+        name: "501 S Bucy Ave Area",
+        district: "West Side Community District",
         income_level: "Moderate",
-        housing_type: "Mixed-use Residential",
-        grants: ["Housing Rehab Program"]
+        housing_type: "Community Development Zone",
+        grants: ["Rural Development Program", "Community Block Grant"]
       },
       geometry: {
         type: "Polygon" as const,
         coordinates: [[
-          [-83.0458, 42.3314],
-          [-83.0454, 42.3314], 
-          [-83.0454, 42.3310],
-          [-83.0458, 42.3310],
-          [-83.0458, 42.3314]
+          [-95.9485, 36.7385],
+          [-95.9480, 36.7385], 
+          [-95.9480, 36.7380],
+          [-95.9485, 36.7380],
+          [-95.9485, 36.7385]
         ]]
       }
     }
@@ -42,7 +42,7 @@ const steps = [
     description: 'Select a property or lot for development or rehab, then instantly review eligibility insights.',
     mapOverlay: (
       <>
-        <h3>Lot #204 • East Riverfront District</h3>
+        <h3>501 S Bucy Ave • West Side Community District</h3>
         <dl className="grid grid-cols-[auto_1fr] gap-2 gap-x-4 m-0">
           <dt className="font-semibold text-primary/75 uppercase text-xs tracking-wider">Income Level</dt>
           <dd className="m-0 font-semibold text-base">
@@ -272,7 +272,7 @@ export default function MapWalkthroughSection() {
             }
           ]
         },
-        center: [-83.0456, 42.3312], // Detroit area
+        center: [-95.948021, 36.738068], // Bartlesville, OK area
         zoom: 16,
         pitch: 45,
         bearing: -15
@@ -383,9 +383,9 @@ export default function MapWalkthroughSection() {
 
     const stepActions = [
       () => {
-        // Step 1: Focus on the property
+        // Step 1: Focus on the property - 501 S Bucy Ave area
         map.current?.flyTo({
-          center: [-83.0456, 42.3312],
+          center: [-95.948021, 36.738068],
           zoom: 17,
           pitch: 45,
           bearing: -15,
@@ -395,7 +395,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 2: Zoom out slightly to show context
         map.current?.flyTo({
-          center: [-83.0456, 42.3312],
+          center: [-95.948021, 36.738068],
           zoom: 16,
           pitch: 30,
           bearing: 0,
@@ -405,7 +405,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 3: Show neighborhood view for partnerships
         map.current?.flyTo({
-          center: [-83.0450, 42.3315],
+          center: [-95.950, 36.740],
           zoom: 15,
           pitch: 20,
           bearing: 15,
@@ -415,7 +415,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 4: Return to property focus for progress tracking
         map.current?.flyTo({
-          center: [-83.0456, 42.3312],
+          center: [-95.948021, 36.738068],
           zoom: 17,
           pitch: 60,
           bearing: -30,
@@ -425,7 +425,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 5: District overview for reporting
         map.current?.flyTo({
-          center: [-83.0446, 42.3318],
+          center: [-95.945, 36.742],
           zoom: 14,
           pitch: 0,
           bearing: 0,
