@@ -1,10 +1,40 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 const aiIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-6 h-6">
     <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm3.47 14.53-3-3a.75.75 0 0 1-.22-.53V8a.75.75 0 0 1 1.5 0v4.19l2.78 2.78a.75.75 0 0 1-1.06 1.06z"/>
   </svg>
 );
+
+// Sample property data for demonstration
+const propertyData = {
+  type: "FeatureCollection" as const,
+  features: [
+    {
+      type: "Feature" as const,
+      properties: {
+        id: "lot-204",
+        name: "Lot #204",
+        district: "East Riverfront District",
+        income_level: "Moderate",
+        housing_type: "Mixed-use Residential",
+        grants: ["Housing Rehab Program"]
+      },
+      geometry: {
+        type: "Polygon" as const,
+        coordinates: [[
+          [-83.0458, 42.3314],
+          [-83.0454, 42.3314], 
+          [-83.0454, 42.3310],
+          [-83.0458, 42.3310],
+          [-83.0458, 42.3314]
+        ]]
+      }
+    }
+  ]
+};
 
 const steps = [
   {
@@ -196,6 +226,10 @@ const steps = [
 
 export default function MapWalkthroughSection() {
   const [currentStep, setCurrentStep] = useState(0);
+  const mapContainer = useRef<HTMLDivElement>(null);
+  const map = useRef<maplibregl.Map | null>(null);
+  const [mapLoaded, setMapLoaded] = useState(false);
+  const [mapError, setMapError] = useState(false);
 
   const nextStep = () => {
     if (currentStep < steps.length - 1) {
@@ -212,6 +246,196 @@ export default function MapWalkthroughSection() {
   const goToStep = (stepIndex: number) => {
     setCurrentStep(stepIndex);
   };
+
+  // Initialize map
+  useEffect(() => {
+    if (map.current || !mapContainer.current) return;
+
+    try {
+      map.current = new maplibregl.Map({
+        container: mapContainer.current,
+        style: {
+          version: 8,
+          sources: {
+            'osm': {
+              type: 'raster',
+              tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+              tileSize: 256,
+              attribution: '© OpenStreetMap contributors'
+            }
+          },
+          layers: [
+            {
+              id: 'osm',
+              type: 'raster',
+              source: 'osm'
+            }
+          ]
+        },
+        center: [-83.0456, 42.3312], // Detroit area
+        zoom: 16,
+        pitch: 45,
+        bearing: -15
+      });
+
+      map.current.on('load', () => {
+        if (!map.current) return;
+        
+        try {
+          // Add property data source
+          map.current.addSource('properties', {
+            type: 'geojson',
+            data: propertyData
+          });
+
+          // Add property fill layer
+          map.current.addLayer({
+            id: 'property-fill',
+            type: 'fill',
+            source: 'properties',
+            paint: {
+              'fill-color': '#1fb6b2',
+              'fill-opacity': 0.3
+            }
+          });
+
+          // Add property outline layer
+          map.current.addLayer({
+            id: 'property-outline',
+            type: 'line',
+            source: 'properties',
+            paint: {
+              'line-color': '#1fb6b2',
+              'line-width': 3,
+              'line-opacity': 0.8
+            }
+          });
+
+          // Add animated highlight layer
+          map.current.addLayer({
+            id: 'property-highlight',
+            type: 'line',
+            source: 'properties',
+            paint: {
+              'line-color': '#1fb6b2',
+              'line-width': 6,
+              'line-opacity': 1
+            }
+          });
+
+          setMapLoaded(true);
+          setMapError(false);
+
+          // Start animation
+          animateHighlight();
+        } catch (layerError) {
+          console.warn('Error adding map layers:', layerError);
+          setMapError(true);
+        }
+      });
+
+      map.current.on('error', (e) => {
+        console.warn('Map error:', e);
+        setMapError(true);
+      });
+
+    } catch (initError) {
+      console.warn('Error initializing map:', initError);
+      setMapError(true);
+    }
+
+    return () => {
+      if (map.current) {
+        map.current.remove();
+        map.current = null;
+      }
+    };
+  }, []);
+
+  // Animate property highlight
+  const animateHighlight = () => {
+    if (!map.current || !mapLoaded) return;
+
+    let opacity = 1;
+    let increasing = false;
+
+    const animate = () => {
+      if (!map.current) return;
+
+      if (increasing) {
+        opacity += 0.02;
+        if (opacity >= 1) increasing = false;
+      } else {
+        opacity -= 0.02;
+        if (opacity <= 0.3) increasing = true;
+      }
+
+      map.current.setPaintProperty('property-highlight', 'line-opacity', opacity);
+      requestAnimationFrame(animate);
+    };
+
+    animate();
+  };
+
+  // Handle step changes - update map view
+  useEffect(() => {
+    if (!map.current || !mapLoaded) return;
+
+    const stepActions = [
+      () => {
+        // Step 1: Focus on the property
+        map.current?.flyTo({
+          center: [-83.0456, 42.3312],
+          zoom: 17,
+          pitch: 45,
+          bearing: -15,
+          duration: 1000
+        });
+      },
+      () => {
+        // Step 2: Zoom out slightly to show context
+        map.current?.flyTo({
+          center: [-83.0456, 42.3312],
+          zoom: 16,
+          pitch: 30,
+          bearing: 0,
+          duration: 1000
+        });
+      },
+      () => {
+        // Step 3: Show neighborhood view for partnerships
+        map.current?.flyTo({
+          center: [-83.0450, 42.3315],
+          zoom: 15,
+          pitch: 20,
+          bearing: 15,
+          duration: 1000
+        });
+      },
+      () => {
+        // Step 4: Return to property focus for progress tracking
+        map.current?.flyTo({
+          center: [-83.0456, 42.3312],
+          zoom: 17,
+          pitch: 60,
+          bearing: -30,
+          duration: 1000
+        });
+      },
+      () => {
+        // Step 5: District overview for reporting
+        map.current?.flyTo({
+          center: [-83.0446, 42.3318],
+          zoom: 14,
+          pitch: 0,
+          bearing: 0,
+          duration: 1000
+        });
+      }
+    ];
+
+    stepActions[currentStep]();
+  }, [currentStep, mapLoaded]);
 
   return (
     <section className="py-20 px-6 bg-[#f4efea]" id="collective-impact">
@@ -241,31 +465,51 @@ export default function MapWalkthroughSection() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-            {/* Map Scene */}
-            <div className="lg:col-span-2 relative bg-gradient-to-b from-primary/65 to-teal-600/55 rounded-3xl overflow-hidden min-h-[420px] p-8 text-white"
-                 style={{
-                   backgroundImage: `linear-gradient(180deg, rgba(11, 59, 96, 0.65), rgba(31, 182, 178, 0.55)), url('https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=2400&q=80')`,
-                   backgroundPosition: 'center',
-                   backgroundSize: 'cover'
-                 }}>
+            {/* Interactive Map */}
+            <div className="lg:col-span-2 relative rounded-3xl overflow-hidden min-h-[420px]">
+              {mapError ? (
+                <div className="w-full h-full min-h-[420px] bg-gradient-to-b from-primary/20 to-teal-600/20 flex items-center justify-center">
+                  <div className="bg-white/90 p-6 rounded-xl text-center max-w-md">
+                    <div className="text-4xl mb-4">🗺️</div>
+                    <div className="font-semibold text-primary mb-2">Interactive Map Preview</div>
+                    <div className="text-sm text-primary/70">
+                      This would display an interactive map showing property locations, 
+                      funding opportunities, and community partnerships in your area.
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div 
+                  ref={mapContainer}
+                  className="w-full h-full min-h-[420px]"
+                  data-testid="interactive-map"
+                />
+              )}
               
-              {/* Lot Highlight Animation */}
-              <div className="absolute top-[18%] left-[22%] w-30 h-30 border-4 border-teal-400 rounded-2xl animate-pulse"
-                   style={{
-                     boxShadow: '0 0 0 6px rgba(31, 182, 178, 0.25)',
-                     animation: 'pulse 1.8s infinite'
-                   }}>
-                <div className="absolute -inset-3 border-2 border-dashed border-white/40 rounded-3xl"></div>
+              {/* Map Controls Overlay */}
+              {!mapError && (
+                <div className="absolute top-4 right-4 bg-white/90 p-3 rounded-lg shadow-lg text-sm text-primary">
+                  <div className="font-semibold">Map Controls</div>
+                  <div className="text-xs mt-1">Drag to pan • Scroll to zoom</div>
+                </div>
+              )}
+
+              {/* Instructional Tooltip */}
+              <div className="absolute bottom-6 left-6 bg-white/95 text-primary p-4 px-5 rounded-xl font-semibold shadow-xl max-w-xs">
+                <div className="text-sm font-bold mb-1">
+                  {currentStep === 0 && "🎯 Property Selected"}
+                  {currentStep === 1 && "💰 Analyzing Funding"}
+                  {currentStep === 2 && "🤝 Finding Partners"}
+                  {currentStep === 3 && "📈 Tracking Progress"}
+                  {currentStep === 4 && "📊 Generating Reports"}
+                </div>
+                <div className="text-xs">
+                  {steps[currentStep].description}
+                </div>
               </div>
 
-              {/* Tooltip */}
-              <div className="absolute top-[8%] left-[55%] bg-white/90 text-primary p-3 px-4 rounded-xl font-semibold shadow-xl w-56 animate-bounce"
-                   style={{ animationDuration: '4s', animationIterationCount: 'infinite' }}>
-                Select a property or lot for development or rehab.
-              </div>
-
-              {/* Map Overlay */}
-              <div className="relative bg-white/90 text-primary p-6 rounded-2xl max-w-md mt-8 shadow-xl">
+              {/* Property Info Overlay */}
+              <div className="absolute top-6 left-6 bg-white/95 text-primary p-4 rounded-xl max-w-sm shadow-xl">
                 {steps[currentStep].mapOverlay}
               </div>
             </div>
