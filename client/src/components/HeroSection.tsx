@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
-import heroImage1 from "@assets/stock_images/community_meeting_di_34ce54e3.jpg";
-import heroImage2 from "@assets/stock_images/community_meeting_di_2d42a230.jpg";
-import housingImage from "@assets/stock_images/affordable_housing_d_2021754a.jpg";
+import heroImage1 from "@assets/hero-image-1.png";
+import heroImage2 from "@assets/hero-image-2.png";
 
 export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const heroImages = [heroImage1, heroImage2, housingImage];
+  const heroImages = [heroImage1, heroImage2];
 
   useEffect(() => {
     const interval = setInterval(() => {
