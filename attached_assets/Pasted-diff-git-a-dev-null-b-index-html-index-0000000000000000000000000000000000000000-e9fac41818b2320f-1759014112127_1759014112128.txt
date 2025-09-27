@@ -1,0 +1,692 @@
+diff --git a//dev/null b/index.html
+index 0000000000000000000000000000000000000000..e9fac41818b2320f7a45513ed8a54591bfb5af4f 100644
+--- a//dev/null
++++ b/index.html
+@@ -0,0 +1,687 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++  <meta charset="UTF-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++  <title>Collective Impact Walkthrough Module</title>
++  <link rel="preconnect" href="https://fonts.googleapis.com">
++  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
++  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
++  <style>
++    :root {
++      --bg-neutral: #f4efea;
++      --deep-blue: #0b3b60;
++      --teal: #1fb6b2;
++      --warm-gray: #ded6cf;
++      --overlay-bg: rgba(255, 255, 255, 0.88);
++      --text-muted: rgba(11, 59, 96, 0.75);
++    }
++
++    * {
++      box-sizing: border-box;
++    }
++
++    body {
++      margin: 0;
++      font-family: 'Manrope', sans-serif;
++      background: var(--bg-neutral);
++      color: var(--deep-blue);
++      padding: 2rem 5vw 4rem;
++    }
++
++    .walkthrough {
++      position: relative;
++      margin: 0 auto;
++      max-width: 1200px;
++      background: linear-gradient(135deg, rgba(244, 239, 234, 0.92), rgba(222, 214, 207, 0.7));
++      border-radius: 28px;
++      padding: 3.5rem clamp(1.5rem, 3vw, 3rem);
++      box-shadow: 0 45px 80px rgba(11, 59, 96, 0.25);
++    }
++
++    .walkthrough-header {
++      display: flex;
++      justify-content: space-between;
++      align-items: flex-start;
++      gap: 1.5rem;
++      flex-wrap: wrap;
++      margin-bottom: 2.5rem;
++    }
++
++    .walkthrough-header h2 {
++      font-size: clamp(2rem, 3vw, 2.8rem);
++      margin: 0;
++    }
++
++    .step-counter {
++      font-weight: 600;
++      color: var(--text-muted);
++      letter-spacing: 0.08em;
++      text-transform: uppercase;
++    }
++
++    .walkthrough-body {
++      display: grid;
++      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
++      gap: 2rem;
++    }
++
++    .map-scene {
++      position: relative;
++      border-radius: 24px;
++      overflow: hidden;
++      background:
++        linear-gradient(180deg, rgba(11, 59, 96, 0.65), rgba(31, 182, 178, 0.55)),
++        url('https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=2400&q=80') center/cover no-repeat;
++      min-height: 420px;
++      padding: 2rem;
++      color: white;
++    }
++
++    .map-overlay {
++      position: relative;
++      background: var(--overlay-bg);
++      color: var(--deep-blue);
++      padding: 1.5rem;
++      border-radius: 16px;
++      max-width: min(90%, 480px);
++      box-shadow: 0 20px 40px rgba(11, 59, 96, 0.25);
++      animation: fadeUp 0.6s ease;
++    }
++
++    .map-overlay h3 {
++      margin-top: 0;
++      font-size: 1.25rem;
++    }
++
++    .map-overlay dl {
++      display: grid;
++      grid-template-columns: auto 1fr;
++      gap: 0.5rem 1rem;
++      margin: 0;
++    }
++
++    .map-overlay dt {
++      font-weight: 600;
++      color: var(--text-muted);
++      text-transform: uppercase;
++      font-size: 0.75rem;
++      letter-spacing: 0.08em;
++    }
++
++    .map-overlay dd {
++      margin: 0;
++      font-weight: 600;
++      font-size: 1rem;
++    }
++
++    .map-overlay ul {
++      list-style: none;
++      padding: 0;
++      margin: 1rem 0 0;
++      display: grid;
++      gap: 0.5rem;
++      font-weight: 600;
++      color: var(--deep-blue);
++    }
++
++    .legend {
++      display: flex;
++      gap: 1rem;
++      margin-top: 1rem;
++      flex-wrap: wrap;
++      font-size: 0.9rem;
++    }
++
++    .legend span {
++      display: inline-flex;
++      align-items: center;
++      gap: 0.5rem;
++    }
++
++    .legend .swatch {
++      width: 14px;
++      height: 14px;
++      border-radius: 50%;
++    }
++
++    .lot-highlight {
++      position: absolute;
++      top: 18%;
++      left: 22%;
++      width: 120px;
++      height: 120px;
++      border-radius: 20px;
++      border: 3px solid var(--teal);
++      animation: pulse 1.8s infinite;
++      box-shadow: 0 0 0 6px rgba(31, 182, 178, 0.25);
++    }
++
++    .lot-highlight::after {
++      content: "";
++      position: absolute;
++      inset: -12px;
++      border: 2px dashed rgba(255, 255, 255, 0.4);
++      border-radius: 24px;
++    }
++
++    .tooltip {
++      position: absolute;
++      top: calc(18% - 70px);
++      left: calc(22% + 130px);
++      background: var(--overlay-bg);
++      color: var(--deep-blue);
++      padding: 0.75rem 1rem;
++      border-radius: 12px;
++      font-weight: 600;
++      box-shadow: 0 18px 35px rgba(11, 59, 96, 0.28);
++      width: 220px;
++      animation: float 4s ease-in-out infinite;
++    }
++
++    .right-panel {
++      background: var(--overlay-bg);
++      border-radius: 20px;
++      padding: 2rem;
++      display: flex;
++      flex-direction: column;
++      gap: 1.5rem;
++      box-shadow: 0 25px 60px rgba(11, 59, 96, 0.18);
++    }
++
++    .right-panel h3 {
++      margin: 0;
++      font-size: 1.4rem;
++    }
++
++    .right-panel ul {
++      list-style: none;
++      padding: 0;
++      margin: 0;
++      display: grid;
++      gap: 0.75rem;
++    }
++
++    .right-panel li {
++      padding: 0.75rem 1rem;
++      border-radius: 12px;
++      background: rgba(31, 182, 178, 0.08);
++      font-weight: 600;
++      color: var(--deep-blue);
++      display: flex;
++      justify-content: space-between;
++      align-items: center;
++    }
++
++    .ai-note {
++      font-size: 0.9rem;
++      color: var(--text-muted);
++      display: flex;
++      gap: 0.75rem;
++      align-items: flex-start;
++    }
++
++    .ai-note svg {
++      width: 24px;
++      height: 24px;
++      flex-shrink: 0;
++      color: var(--teal);
++    }
++
++    .callouts {
++      display: flex;
++      flex-direction: column;
++      gap: 0.75rem;
++      margin-top: 1.5rem;
++    }
++
++    .callout {
++      background: rgba(31, 182, 178, 0.12);
++      border-left: 4px solid var(--teal);
++      padding: 0.75rem 1rem;
++      border-radius: 10px;
++      color: var(--deep-blue);
++      font-size: 0.95rem;
++    }
++
++    .network-diagram {
++      display: grid;
++      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
++      gap: 1rem;
++      text-align: center;
++    }
++
++    .network-node {
++      background: white;
++      border-radius: 16px;
++      padding: 1rem;
++      box-shadow: 0 15px 35px rgba(11, 59, 96, 0.12);
++      display: flex;
++      flex-direction: column;
++      gap: 0.35rem;
++    }
++
++    .network-node strong {
++      font-size: 0.95rem;
++    }
++
++    .progress-grid {
++      display: grid;
++      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
++      gap: 1rem;
++    }
++
++    .progress-card {
++      background: white;
++      padding: 1rem 1.25rem;
++      border-radius: 14px;
++      box-shadow: 0 16px 30px rgba(11, 59, 96, 0.12);
++    }
++
++    .progress-card h4 {
++      margin: 0 0 0.5rem;
++      font-size: 1rem;
++    }
++
++    .progress-bar {
++      height: 8px;
++      border-radius: 99px;
++      background: rgba(11, 59, 96, 0.1);
++      overflow: hidden;
++    }
++
++    .progress-bar span {
++      display: block;
++      height: 100%;
++      background: linear-gradient(90deg, var(--teal), #0f618d);
++      border-radius: 99px;
++    }
++
++    .milestones {
++      display: flex;
++      flex-direction: column;
++      gap: 0.5rem;
++      font-size: 0.95rem;
++    }
++
++    .navigation {
++      margin-top: 3rem;
++      display: flex;
++      justify-content: space-between;
++      align-items: center;
++      flex-wrap: wrap;
++      gap: 1rem;
++    }
++
++    .nav-dots {
++      display: flex;
++      gap: 0.65rem;
++    }
++
++    .nav-dot {
++      width: 14px;
++      height: 14px;
++      border-radius: 50%;
++      background: rgba(11, 59, 96, 0.25);
++      cursor: pointer;
++      transition: transform 0.3s ease, background 0.3s ease;
++    }
++
++    .nav-dot.active {
++      background: var(--teal);
++      transform: scale(1.25);
++    }
++
++    .nav-buttons {
++      display: flex;
++      gap: 1rem;
++    }
++
++    .nav-buttons button {
++      padding: 0.65rem 1.4rem;
++      border-radius: 999px;
++      border: none;
++      font-weight: 600;
++      background: var(--deep-blue);
++      color: white;
++      cursor: pointer;
++      transition: transform 0.3s ease, background 0.3s ease;
++    }
++
++    .nav-buttons button.secondary {
++      background: rgba(11, 59, 96, 0.12);
++      color: var(--deep-blue);
++    }
++
++    .nav-buttons button:disabled {
++      opacity: 0.4;
++      cursor: not-allowed;
++      transform: none;
++    }
++
++    .nav-buttons button:not(:disabled):hover {
++      transform: translateY(-2px);
++      background: #0f4c74;
++    }
++
++    @keyframes pulse {
++      0% {
++        box-shadow: 0 0 0 0 rgba(31, 182, 178, 0.5);
++      }
++      70% {
++        box-shadow: 0 0 0 18px rgba(31, 182, 178, 0);
++      }
++      100% {
++        box-shadow: 0 0 0 0 rgba(31, 182, 178, 0);
++      }
++    }
++
++    @keyframes float {
++      0%, 100% {
++        transform: translateY(0);
++      }
++      50% {
++        transform: translateY(-6px);
++      }
++    }
++
++    @keyframes fadeUp {
++      from {
++        opacity: 0;
++        transform: translateY(12px);
++      }
++      to {
++        opacity: 1;
++        transform: translateY(0);
++      }
++    }
++
++    @media (max-width: 960px) {
++      .walkthrough-body {
++        grid-template-columns: 1fr;
++      }
++
++      .lot-highlight {
++        left: 35%;
++      }
++
++      .tooltip {
++        left: auto;
++        right: 10%;
++      }
++    }
++
++    @media (max-width: 600px) {
++      body {
++        padding: 2rem 1.5rem 3rem;
++      }
++
++      .walkthrough {
++        border-radius: 20px;
++        padding: 2.5rem 1.5rem;
++      }
++
++      .map-scene {
++        min-height: 360px;
++        padding: 1.5rem;
++      }
++
++      .nav-buttons {
++        width: 100%;
++        justify-content: space-between;
++      }
++    }
++  </style>
++</head>
++<body>
++  <section id="collective-impact" class="walkthrough" aria-labelledby="step-title">
++    <div class="walkthrough-header">
++      <div>
++        <div class="step-counter">Step <span id="step-count">1</span> of 5</div>
++        <h2 id="step-title">Identify the Lot &amp; View Eligibility</h2>
++      </div>
++      <p id="step-description" class="step-description">Select a property or lot for development or rehab, then instantly review eligibility insights.</p>
++    </div>
++
++    <div class="walkthrough-body">
++      <div class="map-scene">
++        <div class="lot-highlight" aria-hidden="true"></div>
++        <div class="tooltip">Select a property or lot for development or rehab.</div>
++        <div id="map-overlay" class="map-overlay"></div>
++      </div>
++      <aside class="right-panel" id="right-panel"></aside>
++    </div>
++
++    <div class="navigation">
++      <div class="nav-buttons">
++        <button id="prev" class="secondary" disabled>Previous</button>
++        <button id="next">Next Step</button>
++      </div>
++      <div class="nav-dots" id="nav-dots"></div>
++    </div>
++  </section>
++
++  <script>
++    const aiIcon = () => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm3.47 14.53-3-3a.75.75 0 0 1-.22-.53V8a.75.75 0 0 1 1.5 0v4.19l2.78 2.78a.75.75 0 0 1-1.06 1.06z"/></svg>`;
++
++    const steps = [
++      {
++        title: 'Identify the Lot & View Eligibility',
++        description: 'Select a property or lot for development or rehab, then instantly review eligibility insights.',
++        mapOverlay: `
++          <h3>Lot #204 • East Riverfront District</h3>
++          <dl>
++            <dt>Income Level</dt>
++            <dd><span style="color:#1fb6b2;font-weight:700;">Moderate (Teal)</span></dd>
++            <dt>Housing Type</dt>
++            <dd><span aria-hidden="true">🏘️</span> Mixed-use Residential</dd>
++            <dt>Potential Grants</dt>
++            <dd><span aria-hidden="true">🏷️</span> Housing Rehab Program</dd>
++          </dl>
++          <div class="legend">
++            <span><span class="swatch" style="background:#e9b44c;"></span> Low Income</span>
++            <span><span class="swatch" style="background:#1fb6b2;"></span> Moderate Income</span>
++            <span><span class="swatch" style="background:#0b3b60;"></span> High Opportunity</span>
++          </div>
++        `,
++        rightPanel: `
++          <h3>Example Funding Source</h3>
++          <ul>
++            <li>
++              Housing Rehab Program
++              <span aria-hidden="true">🏷️</span>
++            </li>
++          </ul>
++          <div class="ai-note">
++            ${aiIcon()}<span>AI note: Eligibility details appear instantly so your team can decide if the lot is a fit.</span>
++          </div>
++        `
++      },
++      {
++        title: 'Match Funding',
++        description: 'View tailored funding sources aligned with the selected lot and project goals.',
++        mapOverlay: `
++          <h3>Funding Matches</h3>
++          <ul>
++            <li>Housing Rehab Program</li>
++            <li>Utility Assistance Program</li>
++            <li>Housing Stability Program</li>
++          </ul>
++        `,
++        rightPanel: `
++          <h3>Matched Funding Sources</h3>
++          <ul>
++            <li>Housing Rehab Program</li>
++            <li>Utility Assistance Program</li>
++            <li>Housing Stability Program</li>
++          </ul>
++          <div class="ai-note">
++            ${aiIcon()}<span>AI note: Funding sources matched based on lot eligibility and project goals.</span>
++          </div>
++        `
++      },
++      {
++        title: 'Plan with Land Use Data',
++        description: 'Overlay zoning, planning, and development potential to understand constraints and opportunities.',
++        mapOverlay: `
++          <h3>Land Use Insights</h3>
++          <div class="callouts">
++            <div class="callout">Zoning: Mixed Residential/Commercial — up to 5 stories.</div>
++            <div class="callout">Planning Priority: Green corridor connection to waterfront.</div>
++            <div class="callout">Development Potential: Adaptive reuse incentives available.</div>
++          </div>
++        `,
++        rightPanel: `
++          <h3>Regulatory Callouts</h3>
++          <div class="callouts">
++            <div class="callout">Include 15% affordable units per district guidelines.</div>
++            <div class="callout">Coordinate with Planning Board for design review.</div>
++            <div class="callout">Opportunities: Stormwater credits and facade grants.</div>
++          </div>
++        `
++      },
++      {
++        title: 'Identify Key Partners & Assign Tasks',
++        description: 'Build your project team with AI-recommended staff roles, nonprofit partners, and consultants.',
++        mapOverlay: `
++          <h3>Build Your Project Team</h3>
++          <div class="network-diagram">
++            <div class="network-node">
++              <strong>Project Lead</strong>
++              <span>Neighborhood Revitalization Director</span>
++            </div>
++            <div class="network-node">
++              <strong>Internal Staff</strong>
++              <span>Outreach Coordinator</span>
++              <span>Compliance Analyst</span>
++            </div>
++            <div class="network-node">
++              <strong>Nonprofit Partner</strong>
++              <span>Neighborhood Alliance</span>
++            </div>
++            <div class="network-node">
++              <strong>Consultants</strong>
++              <span>Inclusive Builders Cooperative</span>
++              <span>Energy Auditor</span>
++            </div>
++            <div class="network-node">
++              <strong>Community Services</strong>
++              <span>Financial Literacy Classes</span>
++              <span>Food Pantry Referrals</span>
++            </div>
++          </div>
++        `,
++        rightPanel: `
++          <h3>AI-Driven Task Assignment</h3>
++          <div class="callouts">
++            <div class="callout">Internal roles auto-assigned for outreach, compliance, and reporting.</div>
++            <div class="callout">Suggested nonprofit partner: <strong>Neighborhood Alliance</strong>.</div>
++            <div class="callout">Recommended consultants: Energy Auditor & Inclusive Builders Cooperative.</div>
++            <div class="callout">Highlighted complementary services: Financial literacy classes and food pantry referrals.</div>
++          </div>
++          <div class="ai-note">
++            ${aiIcon()}<span>AI note: Our system automates partner matching and task assignment to move your project forward.</span>
++          </div>
++        `
++      },
++      {
++        title: 'Track Progress & Measure Impact',
++        description: 'Monitor milestones, funding, compliance, and goal alignment as your project advances.',
++        mapOverlay: `
++          <h3>Impact Dashboard</h3>
++          <div class="progress-grid">
++            <div class="progress-card">
++              <h4>Community Goals</h4>
++              <div class="progress-bar"><span style="width: 68%;"></span></div>
++              <small>68% completion</small>
++            </div>
++            <div class="progress-card">
++              <h4>Funding Utilization</h4>
++              <div class="progress-bar"><span style="width: 52%;"></span></div>
++              <small>$260K of $500K used</small>
++            </div>
++            <div class="progress-card">
++              <h4>Compliance Status</h4>
++              <div class="progress-bar"><span style="width: 90%;"></span></div>
++              <small>On track • Inspections scheduled</small>
++            </div>
++          </div>
++        `,
++        rightPanel: `
++          <h3>Progress Overview</h3>
++          <div class="milestones">
++            <div>✔️ Community engagement milestone achieved</div>
++            <div>✔️ Energy audit completed and uploaded</div>
++            <div>🔔 Upcoming deadline: Construction permits – 12 days</div>
++            <div>📄 Vision plan alignment: 4 of 5 goals progressing</div>
++          </div>
++          <div class="ai-note">
++            ${aiIcon()}<span>AI note: Automated insights compare progress against your neighborhood’s goals to keep you on track.</span>
++          </div>
++        `
++      }
++    ];
++
++    const stepCountEl = document.getElementById('step-count');
++    const stepTitleEl = document.getElementById('step-title');
++    const stepDescriptionEl = document.getElementById('step-description');
++    const mapOverlayEl = document.getElementById('map-overlay');
++    const rightPanelEl = document.getElementById('right-panel');
++    const prevBtn = document.getElementById('prev');
++    const nextBtn = document.getElementById('next');
++    const navDotsContainer = document.getElementById('nav-dots');
++
++    let activeStep = 0;
++
++    function renderNavDots() {
++      navDotsContainer.innerHTML = '';
++      steps.forEach((_, index) => {
++        const dot = document.createElement('div');
++        dot.className = 'nav-dot';
++        dot.setAttribute('role', 'button');
++        dot.setAttribute('aria-label', `Go to step ${index + 1}`);
++        dot.addEventListener('click', () => {
++          activeStep = index;
++          updateStep();
++        });
++        navDotsContainer.appendChild(dot);
++      });
++    }
++
++    function updateStep() {
++      const step = steps[activeStep];
++      stepCountEl.textContent = activeStep + 1;
++      stepTitleEl.textContent = step.title;
++      stepDescriptionEl.textContent = step.description;
++      mapOverlayEl.innerHTML = step.mapOverlay;
++      rightPanelEl.innerHTML = step.rightPanel;
++      prevBtn.disabled = activeStep === 0;
++      nextBtn.disabled = false;
++      nextBtn.textContent = activeStep === steps.length - 1 ? 'Restart Walkthrough' : 'Next Step';
++
++      document.querySelectorAll('.nav-dot').forEach((dot, index) => {
++        dot.classList.toggle('active', index === activeStep);
++      });
++    }
++
++    prevBtn.addEventListener('click', () => {
++      if (activeStep > 0) {
++        activeStep--;
++        updateStep();
++      }
++    });
++
++    nextBtn.addEventListener('click', () => {
++      if (activeStep < steps.length - 1) {
++        activeStep++;
++      } else {
++        activeStep = 0;
++      }
++      updateStep();
++    });
++
++    renderNavDots();
++    updateStep();
++  </script>
++</body>
++</html>
