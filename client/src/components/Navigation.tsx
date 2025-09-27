@@ -1,0 +1,122 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+
+export default function Navigation() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+    console.log('Mobile menu toggled:', !isMobileMenuOpen);
+  };
+
+  const handleNavClick = (section: string) => {
+    console.log(`Navigation to ${section} clicked`);
+    setIsMobileMenuOpen(false);
+  };
+
+  const handleDemoClick = () => {
+    console.log('Request demo clicked');
+    setIsMobileMenuOpen(false);
+  };
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <div className="flex items-center">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-sm">CI</span>
+              </div>
+              <span className="text-xl font-bold text-foreground">Collective Impact</span>
+            </div>
+          </div>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            <button
+              onClick={() => handleNavClick('features')}
+              className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+              data-testid="nav-features"
+            >
+              Features
+            </button>
+            <button
+              onClick={() => handleNavClick('testimonials')}
+              className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+              data-testid="nav-testimonials"
+            >
+              Success Stories
+            </button>
+            <button
+              onClick={() => handleNavClick('contact')}
+              className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+              data-testid="nav-contact"
+            >
+              Contact
+            </button>
+            <Button 
+              onClick={handleDemoClick}
+              className="px-6"
+              data-testid="button-demo"
+            >
+              Request Demo
+            </Button>
+          </nav>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
+            <Button 
+              variant="ghost" 
+              size="icon"
+              onClick={toggleMobileMenu}
+              data-testid="button-mobile-menu"
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </Button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-sm">
+            <div className="px-2 pt-2 pb-3 space-y-1">
+              <button
+                onClick={() => handleNavClick('features')}
+                className="block w-full text-left px-3 py-2 text-muted-foreground hover:text-foreground transition-colors font-medium"
+                data-testid="mobile-nav-features"
+              >
+                Features
+              </button>
+              <button
+                onClick={() => handleNavClick('testimonials')}
+                className="block w-full text-left px-3 py-2 text-muted-foreground hover:text-foreground transition-colors font-medium"
+                data-testid="mobile-nav-testimonials"
+              >
+                Success Stories
+              </button>
+              <button
+                onClick={() => handleNavClick('contact')}
+                className="block w-full text-left px-3 py-2 text-muted-foreground hover:text-foreground transition-colors font-medium"
+                data-testid="mobile-nav-contact"
+              >
+                Contact
+              </button>
+              <div className="px-3 py-2">
+                <Button 
+                  onClick={handleDemoClick}
+                  className="w-full"
+                  data-testid="mobile-button-demo"
+                >
+                  Request Demo
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
