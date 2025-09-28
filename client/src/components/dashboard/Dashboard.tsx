@@ -9,6 +9,10 @@ import {
   CheckCircle
 } from "lucide-react";
 import RecommendationEngine from "../RecommendationEngine";
+import PriorityTaskSummary from "./PriorityTaskSummary";
+import TeamAssignmentOverview from "./TeamAssignmentOverview";
+import RecentlyCompleted from "./RecentlyCompleted";
+import "../../styles/dashboard-bottom.css";
 
 interface DashboardProps {
   onNavigateToView?: (view: string) => void;
@@ -143,6 +147,16 @@ export function Dashboard({ onNavigateToView }: DashboardProps) {
             </CardContent>
           </Card>
         </div>
+
+        <section className="ci-bottom-grid">
+          <div>
+            <PriorityTaskSummary />
+          </div>
+          <div className="ci-bottom-row">
+            <TeamAssignmentOverview />
+            <RecentlyCompleted />
+          </div>
+        </section>
       </div>
     </div>
   );
