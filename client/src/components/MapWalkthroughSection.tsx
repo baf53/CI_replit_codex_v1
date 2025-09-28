@@ -50,24 +50,6 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
           <div className="text-sm text-primary/70">Single-family residential property</div>
         </div>
 
-        <div className="space-y-3">
-          <div className="bg-red-50 p-3 rounded-lg">
-            <div className="flex justify-between items-center">
-              <span className="font-medium text-primary">Income Level</span>
-              <span className="bg-red-200 px-2 py-1 rounded text-sm font-bold">Low Income</span>
-            </div>
-          </div>
-
-          <div className="bg-blue-50 p-3 rounded-lg">
-            <div className="flex justify-between items-center">
-              <span className="font-medium text-primary">Housing Type</span>
-              <div className="flex items-center gap-1">
-                <span className="text-blue-600">🏠</span>
-                <span className="font-medium">Single Family</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </>
     ),
     rightPanel: (
