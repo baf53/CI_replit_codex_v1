@@ -5,18 +5,18 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import LandingPage from "@/pages/LandingPage";
 import SignIn from "@/pages/SignIn";
-import Dashboard from "@/pages/Dashboard";
+import Dashboard from "@/pages/Dashboard";           // your app shell
 import ProtectedRoute from "@/routes/ProtectedRoute";
 
-function App() {
+export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/signin" element={<SignIn />} />
-          
-          {/* Protected area using ProtectedRoute component */}
+
+          {/* everything under /app requires auth */}
           <Route
             path="/app/*"
             element={
@@ -26,7 +26,10 @@ function App() {
             }
           />
 
-          {/* Catch-all redirect */}
+          {/* optional: ensure /app goes to the main dashboard route */}
+          <Route path="/app" element={<Navigate to="/app/dashboard" replace />} />
+
+          {/* catch-all */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Toaster />
@@ -34,5 +37,3 @@ function App() {
     </QueryClientProvider>
   );
 }
-
-export default App;
