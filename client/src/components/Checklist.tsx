@@ -56,7 +56,7 @@ export default function Checklist({ showCta = true }: ChecklistProps) {
     const updatedOnboarding = { ...finalOnboarding, complete };
     localStorage.setItem(onboardingKey, JSON.stringify(updatedOnboarding));
     // Trigger page refresh to update guards
-    window.location.href = "/app/dashboard";
+    window.location.href = "/dashboard";
   };
 
   return (

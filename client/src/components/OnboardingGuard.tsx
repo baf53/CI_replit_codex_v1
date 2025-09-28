@@ -21,7 +21,7 @@ export default function OnboardingGuard() {
   // If onboarding is complete but user is trying to access onboarding routes,
   // redirect them to the dashboard
   if (onboarding.complete && isOnboardingRoute) {
-    return <Navigate to="/app/dashboard" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   // If onboarding is not complete but user is trying to access non-onboarding routes,

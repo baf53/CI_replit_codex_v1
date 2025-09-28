@@ -46,7 +46,7 @@ export default function SignIn() {
       if (location.state?.from?.pathname) {
         navigate(location.state.from.pathname, { replace: true });
       } else if (onboarding.complete) {
-        navigate("/app/dashboard", { replace: true });
+        navigate("/dashboard", { replace: true });
       } else {
         navigate("/onboarding/organization", { replace: true });
       }
