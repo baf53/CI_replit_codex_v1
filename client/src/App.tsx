@@ -5,12 +5,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import LandingPage from "./pages/LandingPage";
 import SignIn from "./pages/SignIn";
+import DashboardApp from "./pages/DashboardApp";
 
 function Router() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/signin" element={<SignIn />} />
+      <Route path="/dashboard" element={<DashboardApp />} />
 
       {/* Kill the intro/welcome page and any legacy /login path */}
       <Route path="/welcome" element={<Navigate to="/signin" replace />} />

@@ -5,8 +5,8 @@ import { Label } from "@/components/ui/label";
 
 export default function SignIn() {
   const handleSignIn = () => {
-    console.log('Sign in clicked');
-    // Handle sign in logic here
+    // Redirect to Replit Auth login
+    window.location.href = '/api/login';
   };
 
   return (
