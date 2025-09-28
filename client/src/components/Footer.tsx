@@ -23,8 +23,7 @@ export default function Footer() {
               <span className="text-xl font-bold text-card-foreground">Collective Impact</span>
             </div>
             <p className="text-muted-foreground mb-6 max-w-md">
-              Empowering grassroots community leaders with the tools to scale 
-              affordable housing and neighborhood revitalization projects.
+              Tools for local leaders to expand affordable housing and strengthen neighborhoods.
             </p>
             <div className="flex space-x-4">
               <Button 
