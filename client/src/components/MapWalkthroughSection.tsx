@@ -42,21 +42,6 @@ const steps = [
     description: 'Property selection with qualification check',
     mapOverlay: (
       <>
-        <div className="mb-4">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center">
-              <span className="text-white text-sm">📍</span>
-            </div>
-            <div>
-              <div className="font-bold text-lg">Step 1: Identify & View Eligibility</div>
-              <div className="text-sm text-primary/70">Property selection with qualification check</div>
-            </div>
-          </div>
-          <p className="text-sm text-primary/80 mb-4">
-            Select a property to explore development potential and immediately see eligibility details.
-          </p>
-        </div>
-
         <div className="bg-teal-50 p-4 rounded-lg mb-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-teal-600">📍</span>
@@ -126,18 +111,6 @@ const steps = [
     description: 'Available programs for this lot',
     mapOverlay: (
       <>
-        <div className="mb-4">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
-              <span className="text-white text-sm">$</span>
-            </div>
-            <div>
-              <div className="font-bold text-lg">Step 2: Match Funding</div>
-              <div className="text-sm text-primary/70">Available programs for this lot</div>
-            </div>
-          </div>
-        </div>
-
         <div className="bg-blue-50 p-4 rounded-lg mb-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-blue-600">📊</span>
@@ -196,18 +169,6 @@ const steps = [
     description: 'AI-powered project planning',
     mapOverlay: (
       <>
-        <div className="mb-4">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-              <span className="text-white text-sm">📅</span>
-            </div>
-            <div>
-              <div className="font-bold text-lg">Step 3: Generate Timeline & Budget</div>
-              <div className="text-sm text-primary/70">AI-powered project planning</div>
-            </div>
-          </div>
-        </div>
-
         <div className="bg-purple-50 p-4 rounded-lg mb-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-purple-600">🤖</span>
@@ -307,18 +268,6 @@ const steps = [
     description: 'AI-driven partner matching and task assignment',
     mapOverlay: (
       <>
-        <div className="mb-4">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white text-sm">👥</span>
-            </div>
-            <div>
-              <div className="font-bold text-lg">Step 4: Build Your Project Team</div>
-              <div className="text-sm text-primary/70">AI-driven partner matching and task assignment</div>
-            </div>
-          </div>
-        </div>
-
         <div className="bg-purple-50 p-4 rounded-lg mb-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-purple-600">🤖</span>
@@ -466,18 +415,6 @@ const steps = [
     description: 'Lot A-101 Progress',
     mapOverlay: (
       <>
-        <div className="mb-4">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center">
-              <span className="text-white text-sm">📈</span>
-            </div>
-            <div>
-              <div className="font-bold text-lg">Step 5: Connect to Vision Plan</div>
-              <div className="text-sm text-primary/70">Lot A-101 Progress</div>
-            </div>
-          </div>
-        </div>
-
         <div className="bg-purple-50 p-4 rounded-lg mb-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-purple-600">💡</span>
