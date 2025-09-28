@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Mail, Twitter, Linkedin, Github } from "lucide-react";
+import { Mail, Twitter, Linkedin, Facebook, Instagram } from "lucide-react";
 import collectiveImpactLogo from "@assets/05 ColorLogoLong_1759023949064.jpg";
 
 export default function Footer() {
@@ -47,10 +47,18 @@ export default function Footer() {
               <Button 
                 variant="ghost" 
                 size="icon"
-                onClick={() => handleSocialClick('github')}
-                data-testid="social-github"
+                onClick={() => handleSocialClick('facebook')}
+                data-testid="social-facebook"
               >
-                <Github className="w-5 h-5" />
+                <Facebook className="w-5 h-5" />
+              </Button>
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={() => handleSocialClick('instagram')}
+                data-testid="social-instagram"
+              >
+                <Instagram className="w-5 h-5" />
               </Button>
               <Button 
                 variant="ghost" 
