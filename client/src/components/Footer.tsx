@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Mail, Twitter, Linkedin, Github } from "lucide-react";
+import collectiveImpactLogo from "@assets/05 ColorLogoLong_1759023949064.jpg";
 
 export default function Footer() {
   const handleLinkClick = (link: string) => {
@@ -16,11 +17,12 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="lg:col-span-2">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">CI</span>
-              </div>
-              <span className="text-xl font-bold text-card-foreground">Collective Impact</span>
+            <div className="mb-4">
+              <img 
+                src={collectiveImpactLogo} 
+                alt="Collective Impact" 
+                className="h-10 w-auto"
+              />
             </div>
             <p className="text-muted-foreground mb-6 max-w-md">
               Tools for local leaders to expand affordable housing and strengthen neighborhoods.
