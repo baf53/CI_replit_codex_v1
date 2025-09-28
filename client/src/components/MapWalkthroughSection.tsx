@@ -138,7 +138,16 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
         <div className="bg-blue-50 p-4 rounded-lg mb-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-blue-600">📊</span>
-            <span className="font-bold text-primary">AI-Powered Matching</span>
+            <span 
+              className="font-bold text-primary cursor-help relative group inline-block"
+              data-testid="ai-powered-matching-tooltip"
+            >
+              AI-Powered Matching
+              <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 whitespace-nowrap z-50 pointer-events-none max-w-xs">
+                AI analysis found 3 funding programs with $160K+ potential. Stack Housing Rehab + Utility programs for maximum impact.
+                <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-900"></div>
+              </div>
+            </span>
           </div>
           <div className="text-sm text-primary/70">Funding sources matched based on lot eligibility and project goals.</div>
         </div>
@@ -241,10 +250,6 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
           )}
         </div>
 
-        <div className="text-sm text-primary/75 flex gap-3 items-start">
-          {aiIcon()}
-          <span>AI analysis found 3 funding programs with $160K+ potential. Stack Housing Rehab + Utility programs for maximum impact.</span>
-        </div>
       </>
     )
   },
