@@ -519,25 +519,6 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
     ),
     rightPanel: (
       <>
-        <div className="grid grid-cols-4 gap-4 mb-4 text-center">
-          <div>
-            <div className="text-2xl font-bold text-primary">2</div>
-            <div className="text-xs text-primary/70">Internal Staff</div>
-          </div>
-          <div>
-            <div className="text-2xl font-bold text-primary">2</div>
-            <div className="text-xs text-primary/70">External Partners</div>
-          </div>
-          <div>
-            <div className="text-2xl font-bold text-primary">2</div>
-            <div className="text-xs text-primary/70">Support Services</div>
-          </div>
-          <div>
-            <div className="text-2xl font-bold text-primary">6</div>
-            <div className="text-xs text-primary/70">Total Team Members</div>
-          </div>
-        </div>
-
         <div className="mb-4">
           <div className="font-bold text-primary mb-2">Automated Task Assignments</div>
           <div className="space-y-2 text-sm">
