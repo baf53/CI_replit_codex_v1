@@ -63,19 +63,19 @@ export default function Navigation() {
               Contact
             </button>
             <Button 
+              onClick={handleDemoClick}
+              className="px-6"
+              data-testid="button-demo"
+            >
+              Request Demo
+            </Button>
+            <Button 
               onClick={handleLoginClick}
               variant="outline"
               className="px-6"
               data-testid="button-login"
             >
               Login
-            </Button>
-            <Button 
-              onClick={handleDemoClick}
-              className="px-6"
-              data-testid="button-demo"
-            >
-              Request Demo
             </Button>
           </nav>
 
@@ -119,19 +119,19 @@ export default function Navigation() {
               </button>
               <div className="px-3 py-2">
                 <Button 
-                  onClick={handleLoginClick}
-                  variant="outline"
-                  className="w-full mb-2"
-                  data-testid="mobile-button-login"
-                >
-                  Login
-                </Button>
-                <Button 
                   onClick={handleDemoClick}
-                  className="w-full"
+                  className="w-full mb-2"
                   data-testid="mobile-button-demo"
                 >
                   Request Demo
+                </Button>
+                <Button 
+                  onClick={handleLoginClick}
+                  variant="outline"
+                  className="w-full"
+                  data-testid="mobile-button-login"
+                >
+                  Login
                 </Button>
               </div>
             </div>
