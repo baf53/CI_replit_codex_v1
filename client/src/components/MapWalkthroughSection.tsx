@@ -267,88 +267,142 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
           <div className="text-sm text-primary/70">Comprehensive project timelines and cost estimates created automatically.</div>
         </div>
 
-        <div className="bg-green-50 p-4 rounded-lg mb-4">
-          <div className="font-bold text-primary mb-3">Project Budget Summary</div>
-          <div className="grid grid-cols-2 gap-4 mb-3">
-            <div className="bg-white p-3 rounded-lg">
-              <div className="text-xs text-primary/60">Total Cost:</div>
-              <div className="text-lg font-bold text-primary">$385,000</div>
+        <div className="bg-green-50 border-l-4 border-green-500 rounded-r-lg">
+          <button 
+            onClick={() => toggleGrantExpansion('budget-summary')}
+            className="w-full p-4 flex items-center justify-between text-left hover:bg-green-100 transition-colors"
+            data-testid="dropdown-budget-summary"
+          >
+            <div className="font-bold text-primary">Project Budget Summary</div>
+            <svg 
+              className={`w-4 h-4 text-primary transition-transform ${expandedGrants['budget-summary'] ? 'rotate-180' : ''}`}
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {expandedGrants['budget-summary'] && (
+            <div className="px-4 pb-4 border-t border-green-200">
+              <div className="grid grid-cols-2 gap-4 mt-3">
+                <div className="bg-white p-3 rounded-lg">
+                  <div className="text-xs text-primary/60">Total Cost:</div>
+                  <div className="text-lg font-bold text-primary">$385,000</div>
+                </div>
+                <div className="bg-white p-3 rounded-lg">
+                  <div className="text-xs text-primary/60">Grant Funding:</div>
+                  <div className="text-lg font-bold text-green-600">$275,000</div>
+                </div>
+                <div className="bg-white p-3 rounded-lg">
+                  <div className="text-xs text-primary/60">Local Match:</div>
+                  <div className="text-lg font-bold text-orange-600">$110,000</div>
+                </div>
+                <div className="bg-white p-3 rounded-lg">
+                  <div className="text-xs text-primary/60">Timeline:</div>
+                  <div className="text-lg font-bold text-blue-600">18 months</div>
+                </div>
+              </div>
             </div>
-            <div className="bg-white p-3 rounded-lg">
-              <div className="text-xs text-primary/60">Grant Funding:</div>
-              <div className="text-lg font-bold text-green-600">$275,000</div>
-            </div>
-            <div className="bg-white p-3 rounded-lg">
-              <div className="text-xs text-primary/60">Local Match:</div>
-              <div className="text-lg font-bold text-orange-600">$110,000</div>
-            </div>
-            <div className="bg-white p-3 rounded-lg">
-              <div className="text-xs text-primary/60">Timeline:</div>
-              <div className="text-lg font-bold text-blue-600">18 months</div>
-            </div>
-          </div>
+          )}
         </div>
       </>
     ),
     rightPanel: (
       <>
-        <div className="bg-blue-50 p-4 rounded-lg mb-4">
-          <div className="font-bold text-primary mb-3">5-Phase Project Timeline</div>
-          <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                <span className="text-sm">Grant application</span>
+        <div className="bg-blue-50 border-l-4 border-blue-500 rounded-r-lg mb-4">
+          <button 
+            onClick={() => toggleGrantExpansion('timeline')}
+            className="w-full p-4 flex items-center justify-between text-left hover:bg-blue-100 transition-colors"
+            data-testid="dropdown-timeline"
+          >
+            <div className="font-bold text-primary">5-Phase Project Timeline</div>
+            <svg 
+              className={`w-4 h-4 text-primary transition-transform ${expandedGrants['timeline'] ? 'rotate-180' : ''}`}
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {expandedGrants['timeline'] && (
+            <div className="px-4 pb-4 border-t border-blue-200">
+              <div className="space-y-3 mt-3">
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                    <span className="text-sm">Grant application</span>
+                  </div>
+                  <span className="text-sm font-semibold text-blue-600">Month 1-2</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                    <span className="text-sm">Environmental review</span>
+                  </div>
+                  <span className="text-sm font-semibold text-blue-600">Month 3-4</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                    <span className="text-sm">Permits & approvals</span>
+                  </div>
+                  <span className="text-sm font-semibold text-blue-600">Month 5-7</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                    <span className="text-sm">Construction phase</span>
+                  </div>
+                  <span className="text-sm font-semibold text-blue-600">Month 8-16</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                    <span className="text-sm">Final inspections</span>
+                  </div>
+                  <span className="text-sm font-semibold text-blue-600">Month 17-18</span>
+                </div>
               </div>
-              <span className="text-sm font-semibold text-blue-600">Month 1-2</span>
             </div>
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                <span className="text-sm">Environmental review</span>
-              </div>
-              <span className="text-sm font-semibold text-blue-600">Month 3-4</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                <span className="text-sm">Permits & approvals</span>
-              </div>
-              <span className="text-sm font-semibold text-blue-600">Month 5-7</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                <span className="text-sm">Construction phase</span>
-              </div>
-              <span className="text-sm font-semibold text-blue-600">Month 8-16</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                <span className="text-sm">Final inspections</span>
-              </div>
-              <span className="text-sm font-semibold text-blue-600">Month 17-18</span>
-            </div>
-          </div>
+          )}
         </div>
 
-        <div className="bg-yellow-50 p-4 rounded-lg">
-          <div className="font-bold text-primary mb-2">Risk Mitigation Strategy</div>
-          <div className="space-y-2 text-sm">
-            <div className="flex items-start gap-2">
-              <span className="text-yellow-600">⚠</span>
-              <span><strong>Historic review buffer:</strong> +2-3 months added to timeline</span>
+        <div className="bg-yellow-50 border-l-4 border-yellow-500 rounded-r-lg">
+          <button 
+            onClick={() => toggleGrantExpansion('risk-mitigation')}
+            className="w-full p-4 flex items-center justify-between text-left hover:bg-yellow-100 transition-colors"
+            data-testid="dropdown-risk-mitigation"
+          >
+            <div className="font-bold text-primary">Risk Mitigation Strategy</div>
+            <svg 
+              className={`w-4 h-4 text-primary transition-transform ${expandedGrants['risk-mitigation'] ? 'rotate-180' : ''}`}
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {expandedGrants['risk-mitigation'] && (
+            <div className="px-4 pb-4 border-t border-yellow-200">
+              <div className="space-y-2 text-sm mt-3">
+                <div className="flex items-start gap-2">
+                  <span className="text-yellow-600">⚠</span>
+                  <span><strong>Historic review buffer:</strong> +2-3 months added to timeline</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-yellow-600">⚠</span>
+                  <span><strong>Weather considerations:</strong> Construction scheduled months 8-16</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-yellow-600">⚠</span>
+                  <span><strong>Contingency fund:</strong> 15% of project budget ($57,750)</span>
+                </div>
+              </div>
             </div>
-            <div className="flex items-start gap-2">
-              <span className="text-yellow-600">⚠</span>
-              <span><strong>Weather considerations:</strong> Construction scheduled months 8-16</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-yellow-600">⚠</span>
-              <span><strong>Contingency fund:</strong> 15% of project budget ($57,750)</span>
-            </div>
-          </div>
+          )}
         </div>
       </>
     )
