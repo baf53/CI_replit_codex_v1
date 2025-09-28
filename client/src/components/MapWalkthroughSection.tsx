@@ -143,8 +143,9 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
               data-testid="ai-powered-matching-tooltip"
             >
               AI-Powered Matching
-              <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 whitespace-nowrap z-50 pointer-events-none max-w-xs">
-                AI analysis found 3 funding programs with $160K+ potential. Stack Housing Rehab + Utility programs for maximum impact.
+              <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-50 pointer-events-none w-72 text-center">
+                <div>AI analysis found 3 funding programs with $160K+ potential.</div>
+                <div className="mt-1">Stack Housing Rehab + Utility programs for maximum impact.</div>
                 <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-900"></div>
               </div>
             </span>
