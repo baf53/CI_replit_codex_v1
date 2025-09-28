@@ -27,14 +27,11 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <div className="flex items-center space-x-2">
-              <img 
-                src={collectiveImpactLogo} 
-                alt="Collective Impact" 
-                className="h-8 w-auto"
-              />
-              <span className="text-xl font-bold text-foreground">Collective Impact</span>
-            </div>
+            <img 
+              src={collectiveImpactLogo} 
+              alt="Collective Impact" 
+              className="h-8 w-auto"
+            />
           </div>
 
           {/* Desktop Navigation */}
