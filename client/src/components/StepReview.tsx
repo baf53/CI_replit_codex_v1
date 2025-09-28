@@ -82,7 +82,7 @@ export default function StepReview() {
       };
       localStorage.setItem(onboardingKey, JSON.stringify(updatedOnboarding));
     }
-    nav("/dashboard");
+    nav("/app/dashboard");
   };
 
   return (

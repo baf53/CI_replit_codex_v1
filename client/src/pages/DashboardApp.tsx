@@ -118,10 +118,14 @@ export default function DashboardApp() {
   };
 
   const handleSignOut = () => {
-    // Clear all localStorage data
+    // Clear demo localStorage data
     localStorage.removeItem('collective-impact-welcome');
     localStorage.removeItem('collective-impact-login');
     localStorage.removeItem('collective-impact-onboarding');
+    
+    // Clear current user session but preserve onboarding completion
+    // (Onboarding completion should persist for returning users)
+    localStorage.removeItem("ci_user");
     
     // Reset state
     setUserProfile({
@@ -133,8 +137,8 @@ export default function DashboardApp() {
     setActiveView('dashboard');
     setSelectedProject(null);
     
-    // Return to welcome page to start the flow over
-    setAppState('welcome');
+    // Navigate to signin page instead of welcome
+    window.location.href = '/signin';
   };
 
   const handleProjectNavigation = (projectId: string, timelineType: string) => {

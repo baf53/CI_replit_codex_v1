@@ -12,7 +12,7 @@ export default function SignIn() {
   const submit = async (e) => {
     e.preventDefault();
     await signIn({ email, password: pwd });
-    if (onboarding?.complete) nav("/dashboard", { replace: true });
+    if (onboarding?.complete) nav("/app/dashboard", { replace: true });
     else nav("/onboarding/organization", { replace: true });
   };
 
