@@ -67,30 +67,59 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
               </div>
             </div>
           </div>
-
-          <div className="bg-green-50 p-3 rounded-lg">
-            <div className="mb-2">
-              <span className="font-medium text-primary">Potential Grants</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <span className="bg-green-200 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                <span>$</span> Housing Rehab
-              </span>
-              <span className="bg-green-200 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                <span>$</span> Utility Asset
-              </span>
-            </div>
-          </div>
         </div>
       </>
     ),
     rightPanel: (
       <>
-        <h3 className="m-0 text-xl mb-4">Property Analysis</h3>
-        <div className="text-sm text-primary/75 flex gap-3 items-start mb-4">
-          {aiIcon()}
-          <span>AI analysis complete: This property qualifies for multiple funding programs based on location and income demographics.</span>
+        <div className="bg-teal-50 border-l-4 border-teal-500 rounded-r-lg mb-4">
+          <button 
+            onClick={() => toggleGrantExpansion('zoning')}
+            className="w-full p-4 flex items-center justify-between text-left hover:bg-teal-100 transition-colors"
+            data-testid="dropdown-zoning"
+          >
+            <div className="font-bold text-primary">Zoning</div>
+            <svg 
+              className={`w-4 h-4 text-primary transition-transform ${expandedGrants['zoning'] ? 'rotate-180' : ''}`}
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {expandedGrants['zoning'] && (
+            <div className="px-4 pb-4 border-t border-teal-200">
+              <div className="bg-teal-50 p-4 rounded-lg mt-2 mb-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-teal-600">📍</span>
+                  <span className="font-bold text-primary">Lot A-101</span>
+                </div>
+                <div className="text-sm text-primary/70">Single-family residential property</div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="bg-red-50 p-3 rounded-lg">
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium text-primary">Income Level</span>
+                    <span className="bg-red-200 px-2 py-1 rounded text-sm font-bold">Low Income</span>
+                  </div>
+                </div>
+
+                <div className="bg-blue-50 p-3 rounded-lg">
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium text-primary">Housing Type</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-blue-600">🏠</span>
+                      <span className="font-medium">Single Family</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
+
         <div className="space-y-3">
           <div className="bg-white p-3 rounded-lg border">
             <div className="font-semibold text-primary mb-1">Eligibility Score</div>
