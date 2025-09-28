@@ -13,6 +13,7 @@ import StepOrganization from "@/components/StepOrganization";
 import StepDocuments from "@/components/StepDocuments";
 import StepCompliance from "@/components/StepCompliance";
 import StepFunding from "@/components/StepFunding";
+import StepSitePrep from "@/components/StepSitePrep";
 
 export default function App() {
   return (
@@ -36,18 +37,7 @@ export default function App() {
               <Route path="documents" element={<StepDocuments />} />
               <Route path="compliance" element={<StepCompliance />} />
               <Route path="funding" element={<StepFunding />} />
-              <Route path="site" element={
-                <div className="bg-white rounded-lg border p-6 shadow-sm">
-                  <h2 className="text-xl font-semibold mb-4">Platform Configuration</h2>
-                  <p className="text-gray-600 mb-6">Set up your preferences and notification settings.</p>
-                  <div className="space-y-4">
-                    <div className="p-4 bg-blue-50 border border-blue-200 rounded">
-                      <h3 className="font-medium text-blue-900">Step 5 of 6</h3>
-                      <p className="text-sm text-blue-700 mt-1">Customize your experience on the platform.</p>
-                    </div>
-                  </div>
-                </div>
-              } />
+              <Route path="site" element={<StepSitePrep />} />
               <Route path="review" element={
                 <div className="bg-white rounded-lg border p-6 shadow-sm">
                   <h2 className="text-xl font-semibold mb-4">Final Review</h2>
