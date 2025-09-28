@@ -89,7 +89,7 @@ export default function HeroSection() {
 
             <p className="text-xl md:text-2xl text-white/90 leading-relaxed mb-6">
               Empower grassroots leaders with the tools to navigate funding, compliance, 
-              and community development—all in one trusted platform.
+              and community development. All in one trusted platform.
             </p>
 
             <p className="text-lg text-white/80 leading-relaxed max-w-2xl mb-8">
