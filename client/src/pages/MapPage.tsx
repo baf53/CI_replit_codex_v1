@@ -114,7 +114,7 @@ export default function MapPage() {
           <div className="flex items-center justify-between py-4">
             <div className="flex items-center space-x-4">
               <button 
-                onClick={() => navigate("/dashboard")}
+                onClick={() => navigate("/app/dashboard")}
                 className="flex items-center text-gray-600 hover:text-gray-900 transition-colors"
                 data-testid="button-back-dashboard"
               >
@@ -243,7 +243,7 @@ export default function MapPage() {
                   </div>
 
                   <button 
-                    onClick={() => navigate(`/project-planning/${selectedSite.id}`)}
+                    onClick={() => navigate(`/app/project-planning/${selectedSite.id}`)}
                     className="w-full mt-4 bg-teal-600 text-white py-2 px-4 rounded-md hover:bg-teal-700 transition-colors" 
                     data-testid="button-start-project"
                   >

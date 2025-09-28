@@ -99,7 +99,7 @@ export default function ProjectPlanning() {
     console.log("Creating project:", projectData);
     
     // Navigate back to dashboard with success message
-    navigate("/dashboard");
+    navigate("/app/dashboard");
   };
 
   if (!site) {
@@ -109,7 +109,7 @@ export default function ProjectPlanning() {
           <h2 className="text-xl font-semibold text-gray-900 mb-2">Site Not Found</h2>
           <p className="text-gray-600 mb-4">The requested development site could not be found.</p>
           <button 
-            onClick={() => navigate("/map")}
+            onClick={() => navigate("/app/map")}
             className="bg-teal-600 text-white px-4 py-2 rounded-md hover:bg-teal-700"
           >
             Back to Map
@@ -127,7 +127,7 @@ export default function ProjectPlanning() {
           <div className="flex items-center justify-between py-4">
             <div className="flex items-center space-x-4">
               <button 
-                onClick={() => navigate("/map")}
+                onClick={() => navigate("/app/map")}
                 className="flex items-center text-gray-600 hover:text-gray-900 transition-colors"
                 data-testid="button-back-map"
               >
@@ -272,7 +272,7 @@ export default function ProjectPlanning() {
                 <div className="flex space-x-4">
                   <button
                     type="button"
-                    onClick={() => navigate("/map")}
+                    onClick={() => navigate("/app/map")}
                     className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
                     data-testid="button-cancel"
                   >
