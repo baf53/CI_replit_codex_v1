@@ -6,7 +6,7 @@ import heroImage2 from "@assets/hero-image-2.png";
 
 export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const heroImages = [heroImage1, heroImage2];
+  const heroImages = [heroImage2, heroImage1];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -15,6 +15,16 @@ export default function HeroSection() {
 
     return () => clearInterval(interval);
   }, [heroImages.length]);
+
+  const handleIndicatorClick = (index: number) => {
+    console.log(`Clicked indicator ${index}, setting currentImageIndex to ${index}`);
+    setCurrentImageIndex(index);
+  };
+
+  // Add debugging for state changes
+  useEffect(() => {
+    console.log(`currentImageIndex changed to: ${currentImageIndex}`);
+  }, [currentImageIndex]);
 
   const handleRequestDemo = () => {
     console.log('Request demo clicked');
@@ -119,19 +129,25 @@ export default function HeroSection() {
       {/* Image indicators */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30">
         <div className="flex space-x-3">
-          {heroImages.map((_, index) => (
-            <button
-              key={index}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentImageIndex
-                  ? "bg-white scale-125 shadow-lg"
-                  : "bg-white/60 hover:bg-white/80"
-              }`}
-              onClick={() => setCurrentImageIndex(index)}
-              aria-label={`View image ${index + 1}`}
-              data-testid={`image-indicator-${index}`}
-            />
-          ))}
+          {heroImages.map((_, index) => {
+            const isActive = index === currentImageIndex;
+            const baseClasses = "w-3 h-3 rounded-full transition-all duration-300";
+            const activeClasses = "bg-white scale-125 shadow-lg";
+            const inactiveClasses = "bg-white/60 hover:bg-white/80";
+            
+            console.log(`Indicator ${index}: isActive=${isActive}, currentImageIndex=${currentImageIndex}`);
+            
+            return (
+              <button
+                key={`indicator-${index}-${currentImageIndex}`}
+                className={`${baseClasses} ${isActive ? activeClasses : inactiveClasses}`}
+                onClick={() => handleIndicatorClick(index)}
+                aria-label={`View image ${index + 1}`}
+                aria-pressed={isActive}
+                data-testid={`image-indicator-${index}`}
+              />
+            );
+          })}
         </div>
       </div>
 
