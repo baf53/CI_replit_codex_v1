@@ -10,6 +10,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import OnboardingGuard from "@/components/OnboardingGuard";
 import OnboardingLayout from "@/components/OnboardingLayout";
 import StepOrganization from "@/components/StepOrganization";
+import StepDocuments from "@/components/StepDocuments";
 
 export default function App() {
   return (
@@ -30,18 +31,7 @@ export default function App() {
           <Route path="/onboarding" element={<ProtectedRoute />}>
             <Route path="" element={<OnboardingLayout />}>
               <Route path="organization" element={<StepOrganization />} />
-              <Route path="documents" element={
-                <div className="bg-white rounded-lg border p-6 shadow-sm">
-                  <h2 className="text-xl font-semibold mb-4">Required Documents</h2>
-                  <p className="text-gray-600 mb-6">Upload the following documents to verify your nonprofit status.</p>
-                  <div className="space-y-4">
-                    <div className="p-4 bg-blue-50 border border-blue-200 rounded">
-                      <h3 className="font-medium text-blue-900">Step 2 of 6</h3>
-                      <p className="text-sm text-blue-700 mt-1">IRS letter, board list, and budget documents are required.</p>
-                    </div>
-                  </div>
-                </div>
-              } />
+              <Route path="documents" element={<StepDocuments />} />
               <Route path="compliance" element={
                 <div className="bg-white rounded-lg border p-6 shadow-sm">
                   <h2 className="text-xl font-semibold mb-4">Key Personnel</h2>
