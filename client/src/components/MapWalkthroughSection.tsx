@@ -751,6 +751,8 @@ export default function MapWalkthroughSection() {
   useEffect(() => {
     if (map.current || !mapContainer.current) return;
 
+    console.log('Initializing MapLibre GL map...');
+    
     try {
       map.current = new maplibregl.Map({
         container: mapContainer.current,
@@ -762,13 +764,6 @@ export default function MapWalkthroughSection() {
               tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
               tileSize: 256,
               attribution: '© OpenStreetMap contributors'
-            },
-            'tax-parcels': {
-              type: 'vector',
-              tiles: ['https://vectortileservices3.arcgis.com/GVgbJbqm8hXASVYi/arcgis/rest/services/LA_County_Parcels/VectorTileServer/tile/{z}/{y}/{x}.pbf'],
-              minzoom: 10,
-              maxzoom: 18,
-              attribution: '© County Tax Assessor Office'
             }
           },
           layers: [
@@ -776,66 +771,82 @@ export default function MapWalkthroughSection() {
               id: 'osm',
               type: 'raster',
               source: 'osm'
-            },
-            {
-              id: 'parcels-fill',
-              type: 'fill',
-              source: 'tax-parcels',
-              'source-layer': 'Parcels',
-              minzoom: 12,
-              paint: {
-                'fill-color': [
-                  'case',
-                  ['==', ['get', 'UseType'], 'Residential'], '#E8E191',
-                  ['==', ['get', 'UseType'], 'Commercial'], '#E580A2',
-                  ['==', ['get', 'UseType'], 'Government'], '#79E284',
-                  ['==', ['get', 'UseType'], 'Industrial'], '#C080E5',
-                  ['==', ['get', 'UseType'], 'Institutional'], '#80BBE5',
-                  '#D4E6F1'
-                ],
-                'fill-opacity': [
-                  'interpolate',
-                  ['linear'],
-                  ['zoom'],
-                  12, 0.3,
-                  16, 0.6
-                ]
-              }
-            },
-            {
-              id: 'parcels-outline',
-              type: 'line',
-              source: 'tax-parcels',
-              'source-layer': 'Parcels',
-              minzoom: 13,
-              paint: {
-                'line-color': '#2C3E50',
-                'line-width': [
-                  'interpolate',
-                  ['linear'],
-                  ['zoom'],
-                  13, 0.5,
-                  18, 2
-                ],
-                'line-opacity': 0.8
-              }
             }
           ]
         },
         center: [-95.948021, 36.738068], // Bartlesville, OK area
         zoom: 16,
         pitch: 45,
-        bearing: -15
+        bearing: -15,
+        failIfMajorPerformanceCaveat: false
       });
 
       map.current.on('load', () => {
         if (!map.current) return;
         
         try {
+          console.log('Map loaded successfully, adding layers...');
+          
           // Add property data source
           map.current.addSource('properties', {
             type: 'geojson',
             data: propertyData
+          });
+
+          // Add tax parcel vector tiles
+          map.current.addSource('tax-parcels', {
+            type: 'vector',
+            tiles: ['https://vectortileservices3.arcgis.com/GVgbJbqm8hXASVYi/arcgis/rest/services/LA_County_Parcels/VectorTileServer/tile/{z}/{y}/{x}.pbf'],
+            minzoom: 10,
+            maxzoom: 18,
+            attribution: '© County Tax Assessor Office'
+          });
+
+          // Add parcel fill layer
+          map.current.addLayer({
+            id: 'parcels-fill',
+            type: 'fill',
+            source: 'tax-parcels',
+            'source-layer': 'Parcels',
+            minzoom: 12,
+            paint: {
+              'fill-color': [
+                'case',
+                ['==', ['get', 'UseType'], 'Residential'], '#E8E191',
+                ['==', ['get', 'UseType'], 'Commercial'], '#E580A2',
+                ['==', ['get', 'UseType'], 'Government'], '#79E284',
+                ['==', ['get', 'UseType'], 'Industrial'], '#C080E5',
+                ['==', ['get', 'UseType'], 'Institutional'], '#80BBE5',
+                '#D4E6F1'
+              ],
+              'fill-opacity': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                12, 0.3,
+                16, 0.6
+              ]
+            }
+          });
+
+          // Add parcel outline layer
+          map.current.addLayer({
+            id: 'parcels-outline',
+            type: 'line',
+            source: 'tax-parcels',
+            'source-layer': 'Parcels',
+            minzoom: 13,
+            paint: {
+              'line-color': '#2C3E50',
+              'line-width': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                13, 0.5,
+                18, 2
+              ],
+              'line-opacity': 0.8
+            }
           });
 
           // Add property fill layer with higher visibility
@@ -920,8 +931,22 @@ export default function MapWalkthroughSection() {
 
       map.current.on('error', (e) => {
         console.warn('Map error:', e);
-        setMapError(true);
+        // Check if it's a WebGL error and try fallback
+        if (e.error && e.error.message && e.error.message.includes('WebGL')) {
+          console.log('WebGL not supported, showing map fallback...');
+          setMapError(true);
+        } else {
+          setMapError(true);
+        }
       });
+
+      // Add a timeout to catch initialization failures
+      setTimeout(() => {
+        if (map.current && !mapLoaded && !mapError) {
+          console.log('Map initialization timeout, showing fallback...');
+          setMapError(true);
+        }
+      }, 5000);
 
     } catch (initError) {
       console.warn('Error initializing map:', initError);
@@ -1054,14 +1079,68 @@ export default function MapWalkthroughSection() {
             {/* Interactive Map */}
             <div className="lg:col-span-2 relative rounded-3xl overflow-hidden min-h-[420px]">
               {mapError ? (
-                <div className="w-full h-full min-h-[420px] bg-gradient-to-b from-primary/20 to-teal-600/20 flex items-center justify-center">
-                  <div className="bg-white/90 p-6 rounded-xl text-center max-w-md">
-                    <div className="text-4xl mb-4">🗺️</div>
-                    <div className="font-semibold text-primary mb-2">Interactive Map Preview</div>
-                    <div className="text-sm text-primary/70">
-                      This would display an interactive map showing property locations, 
-                      funding opportunities, and community partnerships in your area.
+                <div className="w-full h-full min-h-[420px] bg-gradient-to-br from-teal-50 to-blue-100 relative overflow-hidden">
+                  {/* Static Map Background */}
+                  <div className="absolute inset-0 opacity-30">
+                    <svg viewBox="0 0 400 300" className="w-full h-full">
+                      {/* Grid lines */}
+                      <defs>
+                        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#059669" strokeWidth="0.5"/>
+                        </pattern>
+                      </defs>
+                      <rect width="400" height="300" fill="url(#grid)" />
+                      
+                      {/* Property boundaries */}
+                      <rect x="150" y="120" width="80" height="60" fill="#1fb6b2" fillOpacity="0.6" stroke="#1fb6b2" strokeWidth="3"/>
+                      <rect x="100" y="100" width="40" height="40" fill="#E8E191" fillOpacity="0.5" stroke="#666" strokeWidth="1"/>
+                      <rect x="250" y="100" width="50" height="50" fill="#E580A2" fillOpacity="0.5" stroke="#666" strokeWidth="1"/>
+                      <rect x="120" y="200" width="60" height="40" fill="#79E284" fillOpacity="0.5" stroke="#666" strokeWidth="1"/>
+                      
+                      {/* Roads */}
+                      <line x1="0" y1="150" x2="400" y2="150" stroke="#888" strokeWidth="4"/>
+                      <line x1="200" y1="0" x2="200" y2="300" stroke="#888" strokeWidth="3"/>
+                      
+                      {/* Labels */}
+                      <text x="190" y="155" fontSize="12" fill="#1fb6b2" fontWeight="bold" textAnchor="middle">416 S Bucy Ave</text>
+                      <text x="120" y="135" fontSize="10" fill="#666">Residential</text>
+                      <text x="275" y="130" fontSize="10" fill="#666">Commercial</text>
+                      <text x="150" y="225" fontSize="10" fill="#666">Government</text>
+                    </svg>
+                  </div>
+                  
+                  {/* Map Content Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="bg-white/95 backdrop-blur-sm p-6 rounded-xl text-center max-w-md shadow-lg border border-teal-200">
+                      <div className="text-4xl mb-4">🏘️</div>
+                      <div className="font-bold text-primary mb-3">Bartlesville, OK - Tax Assessor Map</div>
+                      <div className="text-sm text-primary/80 mb-4">
+                        Interactive property boundaries with tax assessor data showing residential, commercial, and government parcels.
+                      </div>
+                      <div className="grid grid-cols-2 gap-3 text-xs">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-yellow-200 border border-yellow-400 rounded"></div>
+                          <span>Residential</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-pink-200 border border-pink-400 rounded"></div>
+                          <span>Commercial</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-green-200 border border-green-400 rounded"></div>
+                          <span>Government</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-teal-400 border border-teal-600 rounded"></div>
+                          <span>Target Property</span>
+                        </div>
+                      </div>
                     </div>
+                  </div>
+                  
+                  {/* Animated Highlight */}
+                  <div className="absolute" style={{left: '37%', top: '40%', width: '20%', height: '20%'}}>
+                    <div className="w-full h-full border-4 border-orange-400 rounded animate-pulse"></div>
                   </div>
                 </div>
               ) : (
