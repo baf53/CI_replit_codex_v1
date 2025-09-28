@@ -6,9 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import LandingPage from "@/pages/LandingPage";
 import SignIn from "@/pages/SignIn";
 import Dashboard from "@/pages/Dashboard";
-
-// Simple auth check function
-const isAuthenticated = () => !!localStorage.getItem("ci_token");
+import ProtectedRoute from "@/routes/ProtectedRoute";
 
 function App() {
   return (
@@ -18,10 +16,14 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/signin" element={<SignIn />} />
           
-          {/* Example protected area */}
+          {/* Protected area using ProtectedRoute component */}
           <Route
             path="/app/*"
-            element={isAuthenticated() ? <Dashboard /> : <Navigate to="/signin" replace />}
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
           />
 
           {/* Catch-all redirect */}

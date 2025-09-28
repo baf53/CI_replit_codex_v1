@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -9,12 +9,16 @@ export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simple demo auth - set token and redirect
+    // Set authentication token
     localStorage.setItem("ci_token", "demo-token");
-    navigate("/app");
+    
+    // Navigate to the intended destination or default to /app
+    const from = location.state?.from?.pathname || "/app";
+    navigate(from, { replace: true });
   };
 
   return (

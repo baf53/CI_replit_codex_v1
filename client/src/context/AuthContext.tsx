@@ -14,8 +14,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
+    console.log("AuthProvider mounting, checking for token...");
     // Check for existing token on mount
     const savedToken = localStorage.getItem("ci_token");
+    console.log("Found token:", !!savedToken);
     if (savedToken) {
       setToken(savedToken);
       setIsAuthenticated(true);
@@ -43,7 +45,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
+  console.log("useAuth called, context:", context);
   if (context === undefined) {
+    console.error("AuthContext is undefined! AuthProvider may not be wrapping this component.");
     throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
