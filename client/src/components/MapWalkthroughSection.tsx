@@ -36,7 +36,7 @@ const propertyData = {
   ]
 };
 
-const steps = [
+const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion: (grantId: string) => void) => [
   {
     title: 'Identify & View Eligibility',
     description: 'Property selection with qualification check',
@@ -120,41 +120,101 @@ const steps = [
         </div>
 
         <div className="space-y-4">
-          <div className="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg">
-            <div className="font-bold text-primary mb-1">Housing Rehab Program</div>
-            <div className="text-right text-lg font-bold text-green-600 mb-2">$75K Max</div>
-            <div className="text-sm text-primary/70 mb-2">Single-family homes in low-income areas qualify for rehabilitation funding</div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-green-600">✓</span>
-              <span className="font-semibold">Eligible - 95% Match</span>
-            </div>
-            <div className="text-xs text-primary/60">Requires 10% local match + Environmental review needed</div>
+          <div className="bg-green-50 border-l-4 border-green-500 rounded-r-lg">
+            <button 
+              onClick={() => toggleGrantExpansion('housing-rehab')}
+              className="w-full p-4 flex items-center justify-between text-left hover:bg-green-100 transition-colors"
+              data-testid="dropdown-housing-rehab"
+            >
+              <div className="font-bold text-primary">Housing Rehab Program</div>
+              <div className="flex items-center gap-2">
+                <span className="text-lg font-bold text-green-600">$75K Max</span>
+                <svg 
+                  className={`w-4 h-4 text-primary transition-transform ${expandedGrants['housing-rehab'] ? 'rotate-180' : ''}`}
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+            {expandedGrants['housing-rehab'] && (
+              <div className="px-4 pb-4 border-t border-green-200">
+                <div className="text-sm text-primary/70 mb-2 mt-2">Single-family homes in low-income areas qualify for rehabilitation funding</div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-green-600">✓</span>
+                  <span className="font-semibold">Eligible - 95% Match</span>
+                </div>
+                <div className="text-xs text-primary/60">Requires 10% local match + Environmental review needed</div>
+              </div>
+            )}
           </div>
 
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
-            <div className="font-bold text-primary mb-1">Utility Assistance Program</div>
-            <div className="text-right text-sm font-semibold text-blue-600 mb-2">Available</div>
-            <div className="text-sm text-primary/70 mb-2">Infrastructure upgrades and energy efficiency improvements</div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-blue-600">✓</span>
-              <span className="font-semibold">Eligible - 88% Match</span>
-            </div>
-            <div className="text-xs text-primary/60">Can stack with rehab program • No local match required</div>
+          <div className="bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+            <button 
+              onClick={() => toggleGrantExpansion('utility-assistance')}
+              className="w-full p-4 flex items-center justify-between text-left hover:bg-blue-100 transition-colors"
+              data-testid="dropdown-utility-assistance"
+            >
+              <div className="font-bold text-primary">Utility Assistance Program</div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-semibold text-blue-600">Available</span>
+                <svg 
+                  className={`w-4 h-4 text-primary transition-transform ${expandedGrants['utility-assistance'] ? 'rotate-180' : ''}`}
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+            {expandedGrants['utility-assistance'] && (
+              <div className="px-4 pb-4 border-t border-blue-200">
+                <div className="text-sm text-primary/70 mb-2 mt-2">Infrastructure upgrades and energy efficiency improvements</div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-blue-600">✓</span>
+                  <span className="font-semibold">Eligible - 88% Match</span>
+                </div>
+                <div className="text-xs text-primary/60">Can stack with rehab program • No local match required</div>
+              </div>
+            )}
           </div>
         </div>
       </>
     ),
     rightPanel: (
       <>
-        <div className="bg-purple-50 border-l-4 border-purple-500 p-4 rounded-r-lg mb-4">
-          <div className="font-bold text-primary mb-1">Housing Stability Program</div>
-          <div className="text-right text-sm font-semibold text-purple-600 mb-2">Secondary</div>
-          <div className="text-sm text-primary/70 mb-2">Eviction prevention and supportive services funding</div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-purple-600">⏱</span>
-            <span className="font-semibold">Partial Match - 65%</span>
-          </div>
-          <div className="text-xs text-primary/60">Best suited for multi-family or mixed-use developments</div>
+        <div className="bg-purple-50 border-l-4 border-purple-500 rounded-r-lg mb-4">
+          <button 
+            onClick={() => toggleGrantExpansion('housing-stability')}
+            className="w-full p-4 flex items-center justify-between text-left hover:bg-purple-100 transition-colors"
+            data-testid="dropdown-housing-stability"
+          >
+            <div className="font-bold text-primary">Housing Stability Program</div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-semibold text-purple-600">Secondary</span>
+              <svg 
+                className={`w-4 h-4 text-primary transition-transform ${expandedGrants['housing-stability'] ? 'rotate-180' : ''}`}
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+          {expandedGrants['housing-stability'] && (
+            <div className="px-4 pb-4 border-t border-purple-200">
+              <div className="text-sm text-primary/70 mb-2 mt-2">Eviction prevention and supportive services funding</div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-purple-600">⏱</span>
+                <span className="font-semibold">Partial Match - 65%</span>
+              </div>
+              <div className="text-xs text-primary/60">Best suited for multi-family or mixed-use developments</div>
+            </div>
+          )}
         </div>
 
         <div className="text-sm text-primary/75 flex gap-3 items-start">
@@ -545,6 +605,7 @@ export default function MapWalkthroughSection() {
   const map = useRef<maplibregl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapError, setMapError] = useState(false);
+  const [expandedGrants, setExpandedGrants] = useState<Record<string, boolean>>({});
 
   const nextStep = () => {
     if (currentStep < steps.length - 1) {
@@ -560,6 +621,13 @@ export default function MapWalkthroughSection() {
 
   const goToStep = (stepIndex: number) => {
     setCurrentStep(stepIndex);
+  };
+
+  const toggleGrantExpansion = (grantId: string) => {
+    setExpandedGrants(prev => ({
+      ...prev,
+      [grantId]: !prev[grantId]
+    }));
   };
 
   // Initialize map
@@ -751,6 +819,8 @@ export default function MapWalkthroughSection() {
 
     stepActions[currentStep]();
   }, [currentStep, mapLoaded]);
+
+  const steps = getSteps(expandedGrants, toggleGrantExpansion);
 
   return (
     <section className="py-20 px-6 bg-[#f4efea]" id="collective-impact">
