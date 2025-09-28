@@ -762,6 +762,13 @@ export default function MapWalkthroughSection() {
               tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
               tileSize: 256,
               attribution: '© OpenStreetMap contributors'
+            },
+            'tax-parcels': {
+              type: 'vector',
+              tiles: ['https://vectortileservices3.arcgis.com/GVgbJbqm8hXASVYi/arcgis/rest/services/LA_County_Parcels/VectorTileServer/tile/{z}/{y}/{x}.pbf'],
+              minzoom: 10,
+              maxzoom: 18,
+              attribution: '© County Tax Assessor Office'
             }
           },
           layers: [
@@ -769,6 +776,49 @@ export default function MapWalkthroughSection() {
               id: 'osm',
               type: 'raster',
               source: 'osm'
+            },
+            {
+              id: 'parcels-fill',
+              type: 'fill',
+              source: 'tax-parcels',
+              'source-layer': 'Parcels',
+              minzoom: 12,
+              paint: {
+                'fill-color': [
+                  'case',
+                  ['==', ['get', 'UseType'], 'Residential'], '#E8E191',
+                  ['==', ['get', 'UseType'], 'Commercial'], '#E580A2',
+                  ['==', ['get', 'UseType'], 'Government'], '#79E284',
+                  ['==', ['get', 'UseType'], 'Industrial'], '#C080E5',
+                  ['==', ['get', 'UseType'], 'Institutional'], '#80BBE5',
+                  '#D4E6F1'
+                ],
+                'fill-opacity': [
+                  'interpolate',
+                  ['linear'],
+                  ['zoom'],
+                  12, 0.3,
+                  16, 0.6
+                ]
+              }
+            },
+            {
+              id: 'parcels-outline',
+              type: 'line',
+              source: 'tax-parcels',
+              'source-layer': 'Parcels',
+              minzoom: 13,
+              paint: {
+                'line-color': '#2C3E50',
+                'line-width': [
+                  'interpolate',
+                  ['linear'],
+                  ['zoom'],
+                  13, 0.5,
+                  18, 2
+                ],
+                'line-opacity': 0.8
+              }
             }
           ]
         },
@@ -788,14 +838,14 @@ export default function MapWalkthroughSection() {
             data: propertyData
           });
 
-          // Add property fill layer
+          // Add property fill layer with higher visibility
           map.current.addLayer({
             id: 'property-fill',
             type: 'fill',
             source: 'properties',
             paint: {
               'fill-color': '#1fb6b2',
-              'fill-opacity': 0.3
+              'fill-opacity': 0.6
             }
           });
 
@@ -806,8 +856,8 @@ export default function MapWalkthroughSection() {
             source: 'properties',
             paint: {
               'line-color': '#1fb6b2',
-              'line-width': 3,
-              'line-opacity': 0.8
+              'line-width': 4,
+              'line-opacity': 1
             }
           });
 
@@ -817,9 +867,43 @@ export default function MapWalkthroughSection() {
             type: 'line',
             source: 'properties',
             paint: {
-              'line-color': '#1fb6b2',
-              'line-width': 6,
+              'line-color': '#FF6B35',
+              'line-width': 8,
               'line-opacity': 1
+            }
+          });
+
+          // Add parcel interaction handlers
+          map.current.on('click', 'parcels-fill', (e) => {
+            if (e.features && e.features.length > 0 && map.current) {
+              const feature = e.features[0];
+              const props = feature.properties;
+              
+              new maplibregl.Popup()
+                .setLngLat(e.lngLat)
+                .setHTML(`
+                  <div class="text-sm">
+                    <h3 class="font-bold text-primary mb-2">Parcel Information</h3>
+                    <p><strong>Parcel ID:</strong> ${props?.APN || 'N/A'}</p>
+                    <p><strong>Use Type:</strong> ${props?.UseType || 'Mixed'}</p>
+                    <p><strong>Assessed Value:</strong> $${props?.AssessedValue?.toLocaleString() || 'N/A'}</p>
+                    <p><strong>Lot Size:</strong> ${props?.LotSizeAcres || 'N/A'} acres</p>
+                  </div>
+                `)
+                .addTo(map.current);
+            }
+          });
+
+          // Change cursor on hover
+          map.current.on('mouseenter', 'parcels-fill', () => {
+            if (map.current) {
+              map.current.getCanvas().style.cursor = 'pointer';
+            }
+          });
+
+          map.current.on('mouseleave', 'parcels-fill', () => {
+            if (map.current) {
+              map.current.getCanvas().style.cursor = '';
             }
           });
 
