@@ -21,6 +21,8 @@ import StepFunding from "./components/StepFunding";
 import StepSitePrep from "./components/StepSitePrep";
 import StepReview from "./components/StepReview";
 
+import "./styles/base.css";
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
