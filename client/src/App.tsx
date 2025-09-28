@@ -7,6 +7,7 @@ import LandingPage from "@/pages/LandingPage";
 import SignIn from "@/pages/SignIn";
 import Dashboard from "@/pages/Dashboard";           // your app shell
 import ProtectedRoute from "@/components/ProtectedRoute";
+import OnboardingGuard from "@/components/OnboardingGuard";
 
 export default function App() {
   return (
@@ -16,9 +17,16 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/signin" element={<SignIn />} />
 
-          {/* everything under /app requires auth */}
+          {/* everything under /app requires auth and onboarding */}
           <Route path="/app/*" element={<ProtectedRoute />}>
-            <Route path="*" element={<Dashboard />} />
+            <Route path="*" element={<OnboardingGuard />}>
+              <Route path="*" element={<Dashboard />} />
+            </Route>
+          </Route>
+
+          {/* onboarding routes - protected but bypass onboarding guard */}
+          <Route path="/onboarding/*" element={<ProtectedRoute />}>
+            <Route path="organization" element={<div className="p-6"><h1 className="text-2xl font-bold">Organization Setup</h1><p>Onboarding page - coming soon!</p></div>} />
           </Route>
 
           {/* optional: ensure /app goes to the main dashboard route */}
