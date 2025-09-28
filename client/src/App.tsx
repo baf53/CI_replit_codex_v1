@@ -6,9 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import LandingPage from "@/pages/LandingPage";
 import SignIn from "@/pages/SignIn";
 import SignUp from "@/pages/SignUp";
-import Dashboard from "@/pages/Dashboard";
-import MapPage from "@/pages/MapPage";
-import ProjectPlanning from "@/pages/ProjectPlanning";           // your app shell
+import Dashboard from "@/pages/Dashboard";           // your app shell
 import ProtectedRoute from "@/components/ProtectedRoute";
 import OnboardingGuard from "@/components/OnboardingGuard";
 import OnboardingLayout from "@/components/OnboardingLayout";
@@ -31,9 +29,6 @@ export default function App() {
           {/* everything under /app requires auth and onboarding */}
           <Route path="/app/*" element={<ProtectedRoute />}>
             <Route path="*" element={<OnboardingGuard />}>
-              <Route path="dashboard" element={<Dashboard />} />
-              <Route path="map" element={<MapPage />} />
-              <Route path="project-planning/:siteId" element={<ProjectPlanning />} />
               <Route path="*" element={<Dashboard />} />
             </Route>
           </Route>
