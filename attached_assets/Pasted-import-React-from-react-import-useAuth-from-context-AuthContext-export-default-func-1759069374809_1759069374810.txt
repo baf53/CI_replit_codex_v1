@@ -1,0 +1,60 @@
+import React from "react";
+import { useAuth } from "../context/AuthContext";
+
+export default function Checklist({ showCta = true }) {
+  const { onboarding, setComplete } = useAuth();
+  const c = onboarding.checklist;
+  const items = [
+    { key: "irsLetter", label: "Upload IRS 501(c)(3) letter" },
+    { key: "boardList", label: "Add board member list" },
+    { key: "orgBudget", label: "Upload organizational budget" },
+    { key: "complianceOfficer", label: "Assign compliance officer contact" },
+    { key: "grantManager", label: "Add grant manager" },
+    { key: "termsAccepted", label: "Accept terms & conditions" },
+  ];
+
+  const total = items.length + 1; // + orgDetails captured in step 1
+  const doneCount =
+    (c.orgDetails ? 1 : 0) + items.reduce((acc, it) => acc + (c[it.key] ? 1 : 0), 0);
+  const pct = Math.round((doneCount / total) * 100);
+
+  return (
+    <aside className="sidebar">
+      <h3>Onboarding Progress</h3>
+      <div className="progress-wrap">
+        <div className="progress">
+          <div className="bar" style={{ width: `${pct}%` }} />
+        </div>
+        <div className="progress-text">{doneCount} of {total} steps completed — {pct}%</div>
+      </div>
+
+      <ul className="checklist">
+        <li className={c.orgDetails ? "done" : ""}>
+          <input type="checkbox" readOnly checked={!!c.orgDetails} /> Organization details
+        </li>
+        {items.map((it) => (
+          <li key={it.key} className={c[it.key] ? "done" : ""}>
+            <input type="checkbox" readOnly checked={!!c[it.key]} /> {it.label}
+          </li>
+        ))}
+      </ul>
+
+      {showCta && (
+        <button
+          className="btn disabled"
+          disabled={pct < 100}
+          onClick={() => setComplete(true)}
+          title={pct < 100 ? "Complete all onboarding steps to unlock the app" : "Unlock app"}
+        >
+          {pct < 100 ? "Complete all steps" : "Continue to Dashboard"}
+        </button>
+      )}
+
+      {pct < 100 && (
+        <div className="hint">
+          ⚠️ Complete all onboarding steps to unlock the map and dashboard features.
+        </div>
+      )}
+    </aside>
+  );
+}

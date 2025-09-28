@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import LandingPage from "@/pages/LandingPage";
 import SignIn from "@/pages/SignIn";
 import Dashboard from "@/pages/Dashboard";           // your app shell
-import ProtectedRoute from "@/routes/ProtectedRoute";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
 export default function App() {
   return (
@@ -17,14 +17,9 @@ export default function App() {
           <Route path="/signin" element={<SignIn />} />
 
           {/* everything under /app requires auth */}
-          <Route
-            path="/app/*"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/app/*" element={<ProtectedRoute />}>
+            <Route path="*" element={<Dashboard />} />
+          </Route>
 
           {/* optional: ensure /app goes to the main dashboard route */}
           <Route path="/app" element={<Navigate to="/app/dashboard" replace />} />

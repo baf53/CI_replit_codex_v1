@@ -14,15 +14,11 @@ export default function SignIn() {
     setError(null);
 
     try {
-      // TODO: replace with real API call to your backend
-      // const res = await fetch("/api/auth/login", { method:"POST", body: JSON.stringify({email, password}) });
-      // const data = await res.json();
-      // if (!res.ok) throw new Error(data.message || "Login failed");
-      // const token = data.token;
-
-      const token = "mock-token"; // temporary
-      localStorage.setItem("ci_token", token);
-
+      // For now, use a simple approach to test if routing works
+      // Store user data directly in localStorage (temporary solution)
+      const user = { id: email.toLowerCase(), email };
+      localStorage.setItem("ci_user", JSON.stringify(user));
+      
       const to = location.state?.from?.pathname || "/app";
       navigate(to, { replace: true });
     } catch (err: any) {

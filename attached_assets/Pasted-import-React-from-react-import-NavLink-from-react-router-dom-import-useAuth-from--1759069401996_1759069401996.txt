@@ -1,0 +1,65 @@
+import React from "react";
+import { NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+export default function Stepper({ active }) {
+  const { onboarding } = useAuth();
+  const c = onboarding.checklist;
+
+  const steps = [
+    { id: "organization", title: "Organization Details", sub: "Basic organization information" },
+    { id: "documents", title: "Documentation Upload", sub: "Required nonprofit documents" },
+    { id: "compliance", title: "Compliance Setup", sub: "Assign key personnel" },
+    { id: "funding", title: "Funding Readiness", sub: "Grant preparation checklist" },
+    { id: "site", title: "Grant Site Prep", sub: "Platform configuration" },
+    { id: "review", title: "Review & Confirm", sub: "Final verification" },
+  ];
+
+  const locked = (id) => {
+    const order = steps.map(s => s.id);
+    const idx = order.indexOf(id);
+    const prev = order.slice(0, idx);
+    // lock if any prior step is not satisfied
+    const satisfied = {
+      organization: c.orgDetails,
+      documents: c.irsLetter && c.boardList && c.orgBudget,
+      compliance: c.complianceOfficer && c.grantManager,
+      funding: c.termsAccepted, // simple proxy for demo
+      site: true,
+      review: true,
+    };
+    return prev.some(p => !satisfied[p]);
+  };
+
+  return (
+    <nav className="leftnav">
+      <h3>Onboarding Steps</h3>
+      <ul>
+        {steps.map((s, i) => {
+          const isLocked = locked(s.id);
+          const isDone = !isLocked && (
+            (s.id === "organization" && c.orgDetails) ||
+            (s.id === "documents" && c.irsLetter && c.boardList && c.orgBudget) ||
+            (s.id === "compliance" && c.complianceOfficer && c.grantManager) ||
+            (s.id === "funding" && c.termsAccepted) ||
+            (s.id === "site" && false) ||
+            (s.id === "review" && false)
+          );
+
+          return (
+            <li key={s.id} className={`${active === s.id ? "active" : ""} ${isLocked ? "locked" : ""} ${isDone ? "done" : ""}`}>
+              <NavLink to={`/onboarding/${s.id}`} onClick={(e) => isLocked && e.preventDefault()}>
+                <span className="badge">{i + 1}</span>
+                <div className="stepmeta">
+                  <div className="title">{s.title}</div>
+                  <div className="sub">{s.sub}</div>
+                </div>
+                {isLocked && <span className="lock" title="Complete earlier steps first">🔒</span>}
+              </NavLink>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

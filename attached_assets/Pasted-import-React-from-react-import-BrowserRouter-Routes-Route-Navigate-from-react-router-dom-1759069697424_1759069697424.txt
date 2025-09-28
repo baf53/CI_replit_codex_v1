@@ -1,0 +1,56 @@
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import OnboardingGuard from "./components/OnboardingGuard";
+
+import SignIn from "./pages/SignIn";
+import SignUp from "./pages/SignUp";
+import Dashboard from "./pages/Dashboard";
+import MapPage from "./pages/MapPage";
+
+import OnboardingLayout from "./onboarding/OnboardingLayout";
+import StepOrganization from "./onboarding/steps/StepOrganization";
+import StepDocuments from "./onboarding/steps/StepDocuments";
+import StepCompliance from "./onboarding/steps/StepCompliance";
+import StepFunding from "./onboarding/steps/StepFunding";
+import StepSitePrep from "./onboarding/steps/StepSitePrep";
+import StepReview from "./onboarding/steps/StepReview";
+
+import "./styles/base.css";
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Landing: send Login clicks straight to sign-in */}
+          <Route path="/" element={<Navigate to="/signin" replace />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
+
+          {/* Onboarding flow (accessible only when signed in) */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/onboarding" element={<OnboardingLayout />}>
+              <Route index element={<Navigate to="organization" replace />} />
+              <Route path="organization" element={<StepOrganization />} />
+              <Route path="documents" element={<StepDocuments />} />
+              <Route path="compliance" element={<StepCompliance />} />
+              <Route path="funding" element={<StepFunding />} />
+              <Route path="site" element={<StepSitePrep />} />
+              <Route path="review" element={<StepReview />} />
+            </Route>
+          </Route>
+
+          {/* App routes guarded by onboarding completion */}
+          <Route element={<OnboardingGuard />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/map" element={<MapPage />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/signin" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
