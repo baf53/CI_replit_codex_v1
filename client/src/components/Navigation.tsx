@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import collectiveImpactLogo from "@assets/05 ColorLogoLong_1759023508812.jpg";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -27,9 +28,11 @@ export default function Navigation() {
           {/* Logo */}
           <div className="flex items-center">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">CI</span>
-              </div>
+              <img 
+                src={collectiveImpactLogo} 
+                alt="Collective Impact" 
+                className="h-8 w-auto"
+              />
               <span className="text-xl font-bold text-foreground">Collective Impact</span>
             </div>
           </div>
