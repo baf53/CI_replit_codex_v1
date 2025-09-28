@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { useLocation } from "wouter";
 import collectiveImpactLogo from "@assets/05 ColorLogoLong_1759023508812.jpg";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [, setLocation] = useLocation();
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -22,8 +24,9 @@ export default function Navigation() {
   };
 
   const handleLoginClick = () => {
-    console.log('Login clicked');
+    console.log('Login clicked - navigating to dashboard');
     setIsMobileMenuOpen(false);
+    setLocation('/dashboard');
   };
 
   return (
