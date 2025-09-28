@@ -104,7 +104,7 @@ export default function CTASection() {
                   </div>
                   <div>
                     <div className="font-medium">Email us</div>
-                    <div className="text-sm text-muted-foreground">hello@collectiveimpact.org</div>
+                    <div className="text-sm text-muted-foreground">info@ourcollectiveimpact.com</div>
                   </div>
                 </div>
 
@@ -118,7 +118,7 @@ export default function CTASection() {
                   </div>
                   <div>
                     <div className="font-medium">Call us</div>
-                    <div className="text-sm text-muted-foreground">(555) 123-4567</div>
+                    <div className="text-sm text-muted-foreground">(918) 960-0229</div>
                   </div>
                 </div>
 
@@ -132,7 +132,7 @@ export default function CTASection() {
                   </div>
                   <div>
                     <div className="font-medium">Visit us</div>
-                    <div className="text-sm text-muted-foreground">Chicago, IL</div>
+                    <div className="text-sm text-muted-foreground">12 N Cheyenne Ave #341 Tulsa, OK 74103</div>
                   </div>
                 </div>
               </div>
