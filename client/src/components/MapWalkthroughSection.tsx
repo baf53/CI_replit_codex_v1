@@ -25,11 +25,11 @@ const propertyData = {
       geometry: {
         type: "Polygon" as const,
         coordinates: [[
-          [-95.9558, 36.7395],
-          [-95.9553, 36.7395], 
-          [-95.9553, 36.7390],
-          [-95.9558, 36.7390],
-          [-95.9558, 36.7395]
+          [-95.96152, 36.74428],
+          [-95.96102, 36.74428], 
+          [-95.96102, 36.74378],
+          [-95.96152, 36.74378],
+          [-95.96152, 36.74428]
         ]]
       }
     }
@@ -774,7 +774,7 @@ export default function MapWalkthroughSection() {
             }
           ]
         },
-        center: [-95.9557, 36.7417], // 416 S Bucy Ave, Bartlesville, OK 74003
+        center: [-95.96127, 36.74403], // 416 S Bucy Ave, Bartlesville, OK 74003
         zoom: 16,
         pitch: 45,
         bearing: -15
@@ -903,7 +903,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 1: Focus on the property - 416 S Bucy Ave, Bartlesville, OK 74003
         map.current?.flyTo({
-          center: [-95.9557, 36.7417],
+          center: [-95.96127, 36.74403],
           zoom: 17,
           pitch: 45,
           bearing: -15,
@@ -913,7 +913,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 2: Zoom out slightly to show context
         map.current?.flyTo({
-          center: [-95.9557, 36.7417],
+          center: [-95.96127, 36.74403],
           zoom: 16,
           pitch: 30,
           bearing: 0,
@@ -923,7 +923,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 3: Show neighborhood view for partnerships
         map.current?.flyTo({
-          center: [-95.956, 36.743],
+          center: [-95.962, 36.745],
           zoom: 15,
           pitch: 20,
           bearing: 15,
@@ -933,7 +933,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 4: Return to property focus for progress tracking
         map.current?.flyTo({
-          center: [-95.9557, 36.7417],
+          center: [-95.96127, 36.74403],
           zoom: 17,
           pitch: 60,
           bearing: -30,
@@ -943,7 +943,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 5: District overview for reporting
         map.current?.flyTo({
-          center: [-95.945, 36.742],
+          center: [-95.96127, 36.74403],
           zoom: 14,
           pitch: 0,
           bearing: 0,
