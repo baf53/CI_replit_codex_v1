@@ -162,7 +162,7 @@ export default function DashboardApp() {
   const renderActiveView = () => {
     switch (activeView) {
       case 'dashboard':
-        return <Dashboard />;
+        return <Dashboard onNavigateToView={handleViewChange} />;
       case 'vision':
         return <CommunityVisionPlan />;
       case 'map':

@@ -10,7 +10,11 @@ import {
 } from "lucide-react";
 import RecommendationEngine from "../RecommendationEngine";
 
-export function Dashboard() {
+interface DashboardProps {
+  onNavigateToView?: (view: string) => void;
+}
+
+export function Dashboard({ onNavigateToView }: DashboardProps) {
   const stats = [
     { 
       title: "Active Projects", 
@@ -60,7 +64,7 @@ export function Dashboard() {
         </div>
 
         {/* Place the engine at the front/top of the dashboard */}
-        <RecommendationEngine />
+        <RecommendationEngine onNavigateToView={onNavigateToView} />
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
