@@ -21,6 +21,11 @@ export default function Navigation() {
     setIsMobileMenuOpen(false);
   };
 
+  const handleLoginClick = () => {
+    console.log('Login clicked');
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -57,6 +62,14 @@ export default function Navigation() {
             >
               Contact
             </button>
+            <Button 
+              onClick={handleLoginClick}
+              variant="outline"
+              className="px-6"
+              data-testid="button-login"
+            >
+              Login
+            </Button>
             <Button 
               onClick={handleDemoClick}
               className="px-6"
@@ -105,6 +118,14 @@ export default function Navigation() {
                 Contact
               </button>
               <div className="px-3 py-2">
+                <Button 
+                  onClick={handleLoginClick}
+                  variant="outline"
+                  className="w-full mb-2"
+                  data-testid="mobile-button-login"
+                >
+                  Login
+                </Button>
                 <Button 
                   onClick={handleDemoClick}
                   className="w-full"
