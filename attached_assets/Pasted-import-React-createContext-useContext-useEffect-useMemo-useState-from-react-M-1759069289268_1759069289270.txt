@@ -1,0 +1,113 @@
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+
+/**
+ * Minimal auth + onboarding state with localStorage persistence.
+ * Keys:
+ *  - ci_user: { id, email }
+ *  - ci_onboarding_<userId>: { checklist: {...}, complete: boolean }
+ */
+
+const AuthContext = createContext(null);
+export const useAuth = () => useContext(AuthContext);
+
+const LS_USER_KEY = "ci_user";
+
+function loadUser() {
+  try { return JSON.parse(localStorage.getItem(LS_USER_KEY)); } catch { return null; }
+}
+function saveUser(user) {
+  if (user) localStorage.setItem(LS_USER_KEY, JSON.stringify(user));
+  else localStorage.removeItem(LS_USER_KEY);
+}
+
+function getOnboardingKey(userId) {
+  return `ci_onboarding_${userId}`;
+}
+function defaultChecklist() {
+  return {
+    orgDetails: false,
+    irsLetter: false,
+    boardList: false,
+    orgBudget: false,
+    complianceOfficer: false,
+    grantManager: false,
+    termsAccepted: false,
+  };
+}
+
+function loadOnboarding(userId) {
+  if (!userId) return { checklist: defaultChecklist(), complete: false };
+  try {
+    const raw = localStorage.getItem(getOnboardingKey(userId));
+    if (!raw) return { checklist: defaultChecklist(), complete: false };
+    return JSON.parse(raw);
+  } catch {
+    return { checklist: defaultChecklist(), complete: false };
+  }
+}
+function saveOnboarding(userId, data) {
+  if (!userId) return;
+  localStorage.setItem(getOnboardingKey(userId), JSON.stringify(data));
+}
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(loadUser());
+  const [onboarding, setOnboarding] = useState(loadOnboarding(user?.id));
+
+  // keep onboarding store per-user
+  useEffect(() => {
+    if (user?.id) {
+      setOnboarding(loadOnboarding(user.id));
+    } else {
+      setOnboarding({ checklist: defaultChecklist(), complete: false });
+    }
+  }, [user?.id]);
+
+  // API: sign in / up (mocked)
+  const signIn = async ({ email }) => {
+    const u = { id: email.toLowerCase(), email };
+    setUser(u);
+    saveUser(u);
+    // ensure onboarding record exists
+    const ob = loadOnboarding(u.id);
+    saveOnboarding(u.id, ob);
+    return u;
+  };
+
+  const signUp = async ({ email }) => {
+    // same as sign in for this demo
+    return signIn({ email });
+  };
+
+  const signOut = () => {
+    setUser(null);
+    saveUser(null);
+  };
+
+  const updateChecklist = (partial) => {
+    if (!user?.id) return;
+    const next = {
+      ...onboarding,
+      checklist: { ...onboarding.checklist, ...partial },
+    };
+    // recompute completion
+    const allDone = Object.values(next.checklist).every(Boolean);
+    next.complete = allDone;
+    setOnboarding(next);
+    saveOnboarding(user.id, next);
+  };
+
+  const setComplete = (complete = true) => {
+    if (!user?.id) return;
+    const next = { ...onboarding, complete };
+    setOnboarding(next);
+    saveOnboarding(user.id, next);
+  };
+
+  const value = useMemo(
+    () => ({ user, signIn, signUp, signOut, onboarding, updateChecklist, setComplete }),
+    [user, onboarding]
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
