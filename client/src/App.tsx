@@ -3,8 +3,9 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AuthProvider } from "./context/AuthContext";
 import LandingPage from "@/pages/LandingPage";
-import SignIn from "@/pages/SignIn";
+import SignIn from "@/pages/SignIn.jsx";
 import SignUp from "@/pages/SignUp";
 import Dashboard from "@/pages/Dashboard";           // your app shell
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -21,39 +22,41 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/signin" element={<SignIn />} />
-          <Route path="/signup" element={<SignUp />} />
+        <AuthProvider>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/signin" element={<SignIn />} />
+            <Route path="/signup" element={<SignUp />} />
 
-          {/* everything under /app requires auth and onboarding */}
-          <Route path="/app/*" element={<ProtectedRoute />}>
-            <Route path="*" element={<OnboardingGuard />}>
-              <Route path="*" element={<Dashboard />} />
-            </Route>
-          </Route>
-
-          {/* onboarding routes - protected and run through onboarding guard */}
-          <Route path="/onboarding" element={<ProtectedRoute />}>
-            <Route path="" element={<OnboardingGuard />}>
-              <Route path="" element={<OnboardingLayout />}>
-                <Route path="organization" element={<StepOrganization />} />
-                <Route path="documents" element={<StepDocuments />} />
-                <Route path="compliance" element={<StepCompliance />} />
-                <Route path="funding" element={<StepFunding />} />
-                <Route path="site" element={<StepSitePrep />} />
-                <Route path="review" element={<StepReview />} />
+            {/* everything under /app requires auth and onboarding */}
+            <Route path="/app/*" element={<ProtectedRoute />}>
+              <Route path="*" element={<OnboardingGuard />}>
+                <Route path="*" element={<Dashboard />} />
               </Route>
             </Route>
-          </Route>
 
-          {/* optional: ensure /app goes to the main dashboard route */}
-          <Route path="/app" element={<Navigate to="/app/dashboard" replace />} />
+            {/* onboarding routes - protected and run through onboarding guard */}
+            <Route path="/onboarding" element={<ProtectedRoute />}>
+              <Route path="" element={<OnboardingGuard />}>
+                <Route path="" element={<OnboardingLayout />}>
+                  <Route path="organization" element={<StepOrganization />} />
+                  <Route path="documents" element={<StepDocuments />} />
+                  <Route path="compliance" element={<StepCompliance />} />
+                  <Route path="funding" element={<StepFunding />} />
+                  <Route path="site" element={<StepSitePrep />} />
+                  <Route path="review" element={<StepReview />} />
+                </Route>
+              </Route>
+            </Route>
 
-          {/* catch-all */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-        <Toaster />
+            {/* optional: ensure /app goes to the main dashboard route */}
+            <Route path="/app" element={<Navigate to="/app/dashboard" replace />} />
+
+            {/* catch-all */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+          <Toaster />
+        </AuthProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

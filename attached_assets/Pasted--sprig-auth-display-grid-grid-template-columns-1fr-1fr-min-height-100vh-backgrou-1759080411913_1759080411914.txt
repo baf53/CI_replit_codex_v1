@@ -1,0 +1,157 @@
+.sprig-auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.sprig-auth__form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 64px;
+}
+
+.sprig-auth__header {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+}
+
+.sprig-logo {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.sprig-title {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 24px;
+  color: #111827;
+}
+
+.sprig-form {
+  max-width: 420px;
+}
+
+.sprig-label {
+  display: block;
+  font-size: 14px;
+  color: #374151;
+  margin: 12px 0 6px;
+}
+
+.sprig-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  transition: border 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sprig-input:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+}
+
+.sprig-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: transform 0.02s ease-in-out;
+}
+
+.sprig-btn:active {
+  transform: scale(0.99);
+}
+
+.sprig-btn--primary {
+  background: #f3cf70;
+  color: #111827;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.sprig-btn--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sprig-sep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6b7280;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.sprig-sep::before,
+.sprig-sep::after {
+  content: "";
+  height: 1px;
+  background: #e5e7eb;
+  flex: 1;
+}
+
+.sprig-btn--google {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+  font-weight: 600;
+}
+.sprig-g {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  margin-right: 8px;
+  font-weight: 700;
+  color: #ea4335;
+}
+
+.sprig-alt {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.sprig-alt a {
+  color: #111827;
+}
+
+.sprig-legal {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 16px;
+}
+.sprig-legal a {
+  color: #111827;
+}
+
+.sprig-auth__art {
+  background: #f8f7f5;
+  display: grid;
+  place-items: center;
+  padding: 40px;
+}
+.sprig-bulb {
+  width: 70%;
+  max-width: 520px;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.08));
+}
+
+@media (max-width: 900px) {
+  .sprig-auth {
+    grid-template-columns: 1fr;
+  }
+  .sprig-auth__art {
+    display: none;
+  }
+  .sprig-auth__form {
+    padding: 32px 24px;
+  }
+}
