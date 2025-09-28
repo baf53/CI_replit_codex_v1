@@ -93,8 +93,8 @@ export default function HeroSection() {
             </p>
 
             <p className="text-lg text-white/80 leading-relaxed max-w-2xl mb-8">
-              Join community changemakers who are scaling affordable housing projects, 
-              simplifying multi-year planning, and maintaining autonomy from donors.
+              Join community leaders who are bringing more affordable homes, 
+              planning for the future, and staying true to their own vision.
             </p>
 
             {/* CTA Buttons */}
