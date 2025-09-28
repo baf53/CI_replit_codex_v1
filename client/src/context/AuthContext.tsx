@@ -3,7 +3,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 interface AuthContextType {
   isAuthenticated: boolean;
   token: string | null;
-  login: (token: string) => void;
+  signin: (token: string) => void;
   logout: () => void;
 }
 
@@ -24,7 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = (newToken: string) => {
+  const signin = (newToken: string) => {
     localStorage.setItem("ci_token", newToken);
     setToken(newToken);
     setIsAuthenticated(true);
@@ -37,7 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, token, login, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated, token, signin, logout }}>
       {children}
     </AuthContext.Provider>
   );
@@ -45,9 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  console.log("useAuth called, context:", context);
   if (context === undefined) {
-    console.error("AuthContext is undefined! AuthProvider may not be wrapping this component.");
     throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
