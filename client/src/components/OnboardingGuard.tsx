@@ -11,17 +11,25 @@ export default function OnboardingGuard() {
   
   if (!user) return <Navigate to="/signin" replace />;
 
-  // allow the onboarding routes themselves
-  if (location.pathname.startsWith("/onboarding")) return <Outlet />;
-
   // Check onboarding completion from localStorage
   const onboardingKey = `ci_onboarding_${user.id}`;
   const onboardingStr = localStorage.getItem(onboardingKey);
   const onboarding = onboardingStr ? JSON.parse(onboardingStr) : { complete: false };
 
-  if (!onboarding.complete) {
+  const isOnboardingRoute = location.pathname.startsWith("/onboarding");
+
+  // If onboarding is complete but user is trying to access onboarding routes,
+  // redirect them to the dashboard
+  if (onboarding.complete && isOnboardingRoute) {
+    return <Navigate to="/app/dashboard" replace />;
+  }
+
+  // If onboarding is not complete but user is trying to access non-onboarding routes,
+  // redirect them to onboarding
+  if (!onboarding.complete && !isOnboardingRoute) {
     return <Navigate to="/onboarding/organization" replace />;
   }
-  
+
+  // Allow access (either incomplete user on onboarding routes, or complete user on non-onboarding routes)
   return <Outlet />;
 }

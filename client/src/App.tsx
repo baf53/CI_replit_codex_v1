@@ -14,6 +14,7 @@ import StepDocuments from "@/components/StepDocuments";
 import StepCompliance from "@/components/StepCompliance";
 import StepFunding from "@/components/StepFunding";
 import StepSitePrep from "@/components/StepSitePrep";
+import StepReview from "@/components/StepReview";
 
 export default function App() {
   return (
@@ -30,26 +31,17 @@ export default function App() {
             </Route>
           </Route>
 
-          {/* onboarding routes - protected but bypass onboarding guard */}
+          {/* onboarding routes - protected and run through onboarding guard */}
           <Route path="/onboarding" element={<ProtectedRoute />}>
-            <Route path="" element={<OnboardingLayout />}>
-              <Route path="organization" element={<StepOrganization />} />
-              <Route path="documents" element={<StepDocuments />} />
-              <Route path="compliance" element={<StepCompliance />} />
-              <Route path="funding" element={<StepFunding />} />
-              <Route path="site" element={<StepSitePrep />} />
-              <Route path="review" element={
-                <div className="bg-white rounded-lg border p-6 shadow-sm">
-                  <h2 className="text-xl font-semibold mb-4">Final Review</h2>
-                  <p className="text-gray-600 mb-6">Review all your information before completing onboarding.</p>
-                  <div className="space-y-4">
-                    <div className="p-4 bg-green-50 border border-green-200 rounded">
-                      <h3 className="font-medium text-green-900">Step 6 of 6</h3>
-                      <p className="text-sm text-green-700 mt-1">Almost done! Complete the checklist to unlock your dashboard.</p>
-                    </div>
-                  </div>
-                </div>
-              } />
+            <Route path="" element={<OnboardingGuard />}>
+              <Route path="" element={<OnboardingLayout />}>
+                <Route path="organization" element={<StepOrganization />} />
+                <Route path="documents" element={<StepDocuments />} />
+                <Route path="compliance" element={<StepCompliance />} />
+                <Route path="funding" element={<StepFunding />} />
+                <Route path="site" element={<StepSitePrep />} />
+                <Route path="review" element={<StepReview />} />
+              </Route>
             </Route>
           </Route>
 
