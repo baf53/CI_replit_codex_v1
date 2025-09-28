@@ -122,11 +122,6 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
 
         <div className="space-y-3">
           <div className="bg-white p-3 rounded-lg border">
-            <div className="font-semibold text-primary mb-1">Eligibility Score</div>
-            <div className="text-2xl font-bold text-teal-600">92%</div>
-            <div className="text-xs text-primary/60">Highly qualified</div>
-          </div>
-          <div className="bg-white p-3 rounded-lg border">
             <div className="font-semibold text-primary mb-1">Available Programs</div>
             <div className="text-lg font-bold text-primary">3</div>
             <div className="text-xs text-primary/60">Funding sources matched</div>
