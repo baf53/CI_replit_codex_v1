@@ -8,6 +8,7 @@ import {
   Calendar,
   CheckCircle
 } from "lucide-react";
+import RecommendationEngine from "../RecommendationEngine";
 
 export function Dashboard() {
   const stats = [
@@ -57,6 +58,9 @@ export function Dashboard() {
             Demo Mode
           </Badge>
         </div>
+
+        {/* Place the engine at the front/top of the dashboard */}
+        <RecommendationEngine />
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
