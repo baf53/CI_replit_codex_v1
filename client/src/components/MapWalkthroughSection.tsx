@@ -628,45 +628,62 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
     ),
     rightPanel: (
       <>
-        <div className="mb-4">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-green-600">✓</span>
-            <div className="font-bold text-primary">Key Milestones</div>
-          </div>
-          
-          <div className="space-y-3">
-            <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+        <div className="bg-white border border-gray-200 rounded-lg mb-4">
+          <button 
+            onClick={() => toggleGrantExpansion('key-milestones')}
+            className="w-full p-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+            data-testid="dropdown-key-milestones"
+          >
+            <div className="flex items-center gap-2">
               <span className="text-green-600">✓</span>
-              <div>
-                <div className="font-semibold text-sm">Grant application approved</div>
-                <div className="text-xs text-green-600">Completed 2 days early</div>
-              </div>
+              <div className="font-bold text-primary">Key Milestones</div>
             </div>
+            <svg 
+              className={`w-4 h-4 text-primary transition-transform ${expandedGrants['key-milestones'] ? 'rotate-180' : ''}`}
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {expandedGrants['key-milestones'] && (
+            <div className="px-4 pb-4 border-t border-gray-200">
+              <div className="space-y-3 mt-4">
+                <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                  <span className="text-green-600">✓</span>
+                  <div>
+                    <div className="font-semibold text-sm">Grant application approved</div>
+                    <div className="text-xs text-green-600">Completed 2 days early</div>
+                  </div>
+                </div>
 
-            <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
-              <span className="text-green-600">✓</span>
-              <div>
-                <div className="font-semibold text-sm">Environmental review</div>
-                <div className="text-xs text-green-600">Completed on schedule</div>
-              </div>
-            </div>
+                <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                  <span className="text-green-600">✓</span>
+                  <div>
+                    <div className="font-semibold text-sm">Environmental review</div>
+                    <div className="text-xs text-green-600">Completed on schedule</div>
+                  </div>
+                </div>
 
-            <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
-              <span className="text-blue-600">●</span>
-              <div>
-                <div className="font-semibold text-sm">Site inspection in progress</div>
-                <div className="text-xs text-blue-600">On track for completion</div>
-              </div>
-            </div>
+                <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                  <span className="text-blue-600">●</span>
+                  <div>
+                    <div className="font-semibold text-sm">Site inspection in progress</div>
+                    <div className="text-xs text-blue-600">On track for completion</div>
+                  </div>
+                </div>
 
-            <div className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
-              <span className="text-gray-400">○</span>
-              <div>
-                <div className="font-semibold text-sm">Construction permits</div>
-                <div className="text-xs text-primary/60">Scheduled: Next week</div>
+                <div className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
+                  <span className="text-gray-500">○</span>
+                  <div>
+                    <div className="font-semibold text-sm">Construction permits</div>
+                    <div className="text-xs text-gray-500">Scheduled: Next week</div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
 
         <div>
