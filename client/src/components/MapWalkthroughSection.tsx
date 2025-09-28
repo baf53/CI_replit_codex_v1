@@ -8,7 +8,7 @@ const aiIcon = () => (
   </svg>
 );
 
-// Sample property data for demonstration - Bartlesville, OK area
+// Sample property data for demonstration - 416 S Bucy Ave, Bartlesville, OK 74003
 const propertyData = {
   type: "FeatureCollection" as const,
   features: [
@@ -25,11 +25,11 @@ const propertyData = {
       geometry: {
         type: "Polygon" as const,
         coordinates: [[
-          [-95.9485, 36.7385],
-          [-95.9480, 36.7385], 
-          [-95.9480, 36.7380],
-          [-95.9485, 36.7380],
-          [-95.9485, 36.7385]
+          [-95.9558, 36.7395],
+          [-95.9553, 36.7395], 
+          [-95.9553, 36.7390],
+          [-95.9558, 36.7390],
+          [-95.9558, 36.7395]
         ]]
       }
     }
@@ -752,6 +752,8 @@ export default function MapWalkthroughSection() {
     if (map.current || !mapContainer.current) return;
 
     try {
+      console.log('Initializing map with WebGL...');
+      
       map.current = new maplibregl.Map({
         container: mapContainer.current,
         style: {
@@ -772,7 +774,7 @@ export default function MapWalkthroughSection() {
             }
           ]
         },
-        center: [-95.948021, 36.738068], // Bartlesville, OK area
+        center: [-95.9557, 36.7417], // 416 S Bucy Ave, Bartlesville, OK 74003
         zoom: 16,
         pitch: 45,
         bearing: -15
@@ -840,8 +842,24 @@ export default function MapWalkthroughSection() {
       });
 
     } catch (initError) {
-      console.warn('Error initializing map:', initError);
+      console.error('Error initializing map:', initError);
       setMapError(true);
+      setMapLoaded(false);
+    }
+
+    // Add WebGL context error handlers if map was created
+    if (map.current) {
+      map.current.on('webglcontextlost', () => {
+        console.warn('WebGL context lost');
+        setMapError(true);
+        setMapLoaded(false);
+      });
+
+      map.current.on('webglcontextcreationerror', () => {
+        console.error('WebGL context creation failed');
+        setMapError(true);
+        setMapLoaded(false);
+      });
     }
 
     return () => {
@@ -883,9 +901,9 @@ export default function MapWalkthroughSection() {
 
     const stepActions = [
       () => {
-        // Step 1: Focus on the property - 501 S Bucy Ave area
+        // Step 1: Focus on the property - 416 S Bucy Ave, Bartlesville, OK 74003
         map.current?.flyTo({
-          center: [-95.948021, 36.738068],
+          center: [-95.9557, 36.7417],
           zoom: 17,
           pitch: 45,
           bearing: -15,
@@ -895,7 +913,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 2: Zoom out slightly to show context
         map.current?.flyTo({
-          center: [-95.948021, 36.738068],
+          center: [-95.9557, 36.7417],
           zoom: 16,
           pitch: 30,
           bearing: 0,
@@ -905,7 +923,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 3: Show neighborhood view for partnerships
         map.current?.flyTo({
-          center: [-95.950, 36.740],
+          center: [-95.956, 36.743],
           zoom: 15,
           pitch: 20,
           bearing: 15,
@@ -915,7 +933,7 @@ export default function MapWalkthroughSection() {
       () => {
         // Step 4: Return to property focus for progress tracking
         map.current?.flyTo({
-          center: [-95.948021, 36.738068],
+          center: [-95.9557, 36.7417],
           zoom: 17,
           pitch: 60,
           bearing: -30,
