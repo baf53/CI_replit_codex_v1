@@ -12,7 +12,7 @@ export default function SignIn() {
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simple demo auth - just set a token and redirect
+    // Simple demo auth - set token and redirect
     localStorage.setItem("ci_token", "demo-token");
     navigate("/app");
   };
