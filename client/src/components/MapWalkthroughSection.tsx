@@ -420,82 +420,118 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
           <div className="text-sm text-primary/70">Our system automates partner matching and task assignment to move your project forward.</div>
         </div>
 
-        <div className="bg-white p-4 rounded-lg border mb-4">
-          <div className="text-center mb-4">
+        <div className="bg-white border border-gray-200 rounded-lg">
+          <button 
+            onClick={() => toggleGrantExpansion('project-team')}
+            className="w-full p-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+            data-testid="dropdown-project-team"
+          >
             <div className="font-bold text-primary">Project Team Organizational Chart</div>
-          </div>
-          
-          <div className="flex justify-center mb-4">
-            <div className="bg-teal-600 w-16 h-16 rounded-full flex items-center justify-center">
-              <span className="text-white text-2xl">🏠</span>
-            </div>
-          </div>
-          <div className="text-center mb-4">
-            <div className="font-bold text-primary">Lot A-101 Project</div>
-            <div className="text-sm text-teal-600">Housing Rehabilitation Initiative</div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div>
-              <div className="font-semibold text-primary mb-2">Internal Team</div>
-              <div className="space-y-2">
-                <div className="bg-blue-50 p-2 rounded-lg">
-                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-full mx-auto mb-1">
-                    <span className="text-white text-xs">📊</span>
+            <svg 
+              className={`w-4 h-4 text-primary transition-transform ${expandedGrants['project-team'] ? 'rotate-180' : ''}`}
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {expandedGrants['project-team'] && (
+            <div className="px-4 pb-4 border-t border-gray-200">
+              <div className="text-center mb-4 mt-4">
+                <div className="flex justify-center mb-2">
+                  <div className="bg-teal-600 w-12 h-12 rounded-full flex items-center justify-center">
+                    <span className="text-white text-xl">🏠</span>
                   </div>
-                  <div className="font-semibold text-xs">Project Lead</div>
-                  <div className="text-xs text-primary/70">Sarah M.</div>
                 </div>
-                <div className="bg-green-50 p-2 rounded-lg">
-                  <div className="flex items-center justify-center w-8 h-8 bg-green-600 rounded-full mx-auto mb-1">
-                    <span className="text-white text-xs">$</span>
+                <div className="font-bold text-primary">Lot A-101 Project</div>
+                <div className="text-sm text-teal-600">Housing Rehabilitation Initiative</div>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <div className="font-semibold text-primary mb-3">Internal Team</div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-blue-50 p-3 rounded-lg text-center">
+                      <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-full mx-auto mb-2">
+                        <span className="text-white text-xs">📊</span>
+                      </div>
+                      <div className="font-semibold text-sm">Project Lead</div>
+                      <div className="text-sm text-primary/70">Sarah M.</div>
+                    </div>
+                    <div className="bg-green-50 p-3 rounded-lg text-center">
+                      <div className="flex items-center justify-center w-8 h-8 bg-green-600 rounded-full mx-auto mb-2">
+                        <span className="text-white text-xs">$</span>
+                      </div>
+                      <div className="font-semibold text-sm">Finance Manager</div>
+                      <div className="text-sm text-primary/70">Mike K.</div>
+                    </div>
                   </div>
-                  <div className="font-semibold text-xs">Finance Manager</div>
-                  <div className="text-xs text-primary/70">Mike K.</div>
+                </div>
+
+                <div>
+                  <div className="font-semibold text-primary mb-3">External Partners</div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-orange-50 p-3 rounded-lg text-center">
+                      <div className="flex items-center justify-center w-8 h-8 bg-orange-600 rounded-full mx-auto mb-2">
+                        <span className="text-white text-xs">🤝</span>
+                      </div>
+                      <div className="font-semibold text-sm">Community Partner</div>
+                      <div className="text-sm text-primary/70">Local CDC</div>
+                    </div>
+                    <div className="bg-purple-50 p-3 rounded-lg text-center">
+                      <div className="flex items-center justify-center w-8 h-8 bg-purple-600 rounded-full mx-auto mb-2">
+                        <span className="text-white text-xs">🔨</span>
+                      </div>
+                      <div className="font-semibold text-sm">Contractor</div>
+                      <div className="text-sm text-primary/70">ABC Build</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="font-semibold text-primary mb-3">Support Services</div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-blue-50 p-3 rounded-lg text-center">
+                      <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-full mx-auto mb-2">
+                        <span className="text-white text-xs">🎓</span>
+                      </div>
+                      <div className="font-semibold text-sm">Education Services</div>
+                      <div className="text-sm text-primary/70">Literacy Program</div>
+                    </div>
+                    <div className="bg-teal-50 p-3 rounded-lg text-center">
+                      <div className="flex items-center justify-center w-8 h-8 bg-teal-600 rounded-full mx-auto mb-2">
+                        <span className="text-white text-xs">👥</span>
+                      </div>
+                      <div className="font-semibold text-sm">Community Services</div>
+                      <div className="text-sm text-primary/70">Outreach Team</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gray-50 p-3 rounded-lg mt-4">
+                  <div className="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-lg font-bold text-primary">2</div>
+                      <div className="text-xs text-primary/70">Internal Staff</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-primary">2</div>
+                      <div className="text-xs text-primary/70">External Partners</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-primary">2</div>
+                      <div className="text-xs text-primary/70">Support Services</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-teal-600">6</div>
+                      <div className="text-xs text-primary/70">Total Team Members</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-
-            <div>
-              <div className="font-semibold text-primary mb-2">External Partners</div>
-              <div className="space-y-2">
-                <div className="bg-orange-50 p-2 rounded-lg">
-                  <div className="flex items-center justify-center w-8 h-8 bg-orange-600 rounded-full mx-auto mb-1">
-                    <span className="text-white text-xs">🤝</span>
-                  </div>
-                  <div className="font-semibold text-xs">Community Partner</div>
-                  <div className="text-xs text-primary/70">Local CDC</div>
-                </div>
-                <div className="bg-purple-50 p-2 rounded-lg">
-                  <div className="flex items-center justify-center w-8 h-8 bg-purple-600 rounded-full mx-auto mb-1">
-                    <span className="text-white text-xs">🔨</span>
-                  </div>
-                  <div className="font-semibold text-xs">Contractor</div>
-                  <div className="text-xs text-primary/70">ABC Build</div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className="font-semibold text-primary mb-2">Support Services</div>
-              <div className="space-y-2">
-                <div className="bg-blue-50 p-2 rounded-lg">
-                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-full mx-auto mb-1">
-                    <span className="text-white text-xs">🎓</span>
-                  </div>
-                  <div className="font-semibold text-xs">Education Services</div>
-                  <div className="text-xs text-primary/70">Literacy Program</div>
-                </div>
-                <div className="bg-teal-50 p-2 rounded-lg">
-                  <div className="flex items-center justify-center w-8 h-8 bg-teal-600 rounded-full mx-auto mb-1">
-                    <span className="text-white text-xs">👥</span>
-                  </div>
-                  <div className="font-semibold text-xs">Community Services</div>
-                  <div className="text-xs text-primary/70">Outreach Team</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </>
     ),
