@@ -15,12 +15,12 @@ const propertyData = {
     {
       type: "Feature" as const,
       properties: {
-        id: "lot-416",
-        name: "416 S Bucy Ave Area",
-        district: "West Side Community District",
-        income_level: "Moderate",
-        housing_type: "Community Development Zone",
-        grants: ["Rural Development Program", "Community Block Grant"]
+        id: "lot-a-101",
+        name: "Lot A-101",
+        district: "Single-family residential property",
+        income_level: "Low Income",
+        housing_type: "Single Family",
+        grants: ["Housing Rehab", "Utility Asset"]
       },
       geometry: {
         type: "Polygon" as const,
@@ -38,186 +38,564 @@ const propertyData = {
 
 const steps = [
   {
-    title: 'Identify the Lot & View Eligibility',
-    description: 'Select a property or lot for development or rehab, then instantly review eligibility insights.',
+    title: 'Identify & View Eligibility',
+    description: 'Property selection with qualification check',
     mapOverlay: (
       <>
-        <h3>416 S Bucy Ave • West Side Community District</h3>
-        <dl className="grid grid-cols-[auto_1fr] gap-2 gap-x-4 m-0">
-          <dt className="font-semibold text-primary/75 uppercase text-xs tracking-wider">Income Level</dt>
-          <dd className="m-0 font-semibold text-base">
-            <span className="text-teal-600 font-bold">Moderate (Teal)</span>
-          </dd>
-          <dt className="font-semibold text-primary/75 uppercase text-xs tracking-wider">Housing Type</dt>
-          <dd className="m-0 font-semibold text-base">🏘️ Mixed-use Residential</dd>
-          <dt className="font-semibold text-primary/75 uppercase text-xs tracking-wider">Potential Grants</dt>
-          <dd className="m-0 font-semibold text-base">🏷️ Housing Rehab Program</dd>
-        </dl>
-        <div className="flex gap-4 mt-4 flex-wrap text-sm">
-          <span className="inline-flex items-center gap-2">
-            <span className="w-3.5 h-3.5 bg-yellow-500 rounded-full"></span>
-            Low Income
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="w-3.5 h-3.5 bg-teal-600 rounded-full"></span>
-            Moderate Income
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="w-3.5 h-3.5 bg-primary rounded-full"></span>
-            High Opportunity
-          </span>
-        </div>
-      </>
-    ),
-    rightPanel: (
-      <>
-        <h3 className="m-0 text-xl">Example Funding Source</h3>
-        <ul className="list-none p-0 m-0 grid gap-3">
-          <li className="p-3 px-4 rounded-xl bg-teal-600/10 font-semibold text-primary flex justify-between items-center">
-            Housing Rehab Program
-            <span>🏷️</span>
-          </li>
-        </ul>
-        <div className="text-sm text-primary/75 flex gap-3 items-start">
-          {aiIcon()}
-          <span>AI note: Eligibility details appear instantly so your team can decide if the lot is a fit.</span>
-        </div>
-      </>
-    )
-  },
-  {
-    title: 'Review Funding & Grant Opportunities',
-    description: 'See matching funding sources and grants available for this specific property.',
-    mapOverlay: (
-      <>
-        <h3>Available Funding Sources</h3>
-        <ul className="list-none p-0 m-0 grid gap-2 font-semibold text-primary">
-          <li>Community Development Block Grant</li>
-          <li>Low-Income Housing Tax Credits</li>
-          <li>Historic Preservation Tax Credits</li>
-        </ul>
-      </>
-    ),
-    rightPanel: (
-      <>
-        <h3 className="m-0 text-xl">Funding Analysis</h3>
-        <div className="grid gap-4">
-          <div className="bg-white p-4 rounded-xl shadow-sm">
-            <h4 className="m-0 mb-2 text-base">CDBG Eligibility</h4>
-            <div className="h-2 bg-primary/10 rounded-full overflow-hidden">
-              <span className="block h-full bg-gradient-to-r from-teal-600 to-blue-700 rounded-full" style={{width: '85%'}}></span>
+        <div className="mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center">
+              <span className="text-white text-sm">📍</span>
+            </div>
+            <div>
+              <div className="font-bold text-lg">Step 1: Identify & View Eligibility</div>
+              <div className="text-sm text-primary/70">Property selection with qualification check</div>
             </div>
           </div>
-          <div className="bg-white p-4 rounded-xl shadow-sm">
-            <h4 className="m-0 mb-2 text-base">LIHTC Match</h4>
-            <div className="h-2 bg-primary/10 rounded-full overflow-hidden">
-              <span className="block h-full bg-gradient-to-r from-teal-600 to-blue-700 rounded-full" style={{width: '72%'}}></span>
+          <p className="text-sm text-primary/80 mb-4">
+            Select a property to explore development potential and immediately see eligibility details.
+          </p>
+        </div>
+
+        <div className="bg-teal-50 p-4 rounded-lg mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-teal-600">📍</span>
+            <span className="font-bold text-primary">Lot A-101</span>
+          </div>
+          <div className="text-sm text-primary/70">Single-family residential property</div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="bg-red-50 p-3 rounded-lg">
+            <div className="flex justify-between items-center">
+              <span className="font-medium text-primary">Income Level</span>
+              <span className="bg-red-200 px-2 py-1 rounded text-sm font-bold">Low Income</span>
+            </div>
+          </div>
+
+          <div className="bg-blue-50 p-3 rounded-lg">
+            <div className="flex justify-between items-center">
+              <span className="font-medium text-primary">Housing Type</span>
+              <div className="flex items-center gap-1">
+                <span className="text-blue-600">🏠</span>
+                <span className="font-medium">Single Family</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-green-50 p-3 rounded-lg">
+            <div className="mb-2">
+              <span className="font-medium text-primary">Potential Grants</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <span className="bg-green-200 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <span>$</span> Housing Rehab
+              </span>
+              <span className="bg-green-200 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <span>$</span> Utility Asset
+              </span>
             </div>
           </div>
         </div>
       </>
-    )
-  },
-  {
-    title: 'Connect with Partners',
-    description: 'Find and connect with community partners, contractors, and stakeholders.',
-    mapOverlay: (
-      <>
-        <h3>Community Network</h3>
-        <div className="grid grid-cols-2 gap-4 text-center mt-4">
-          <div className="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-1">
-            <strong className="text-sm">Housing Authority</strong>
-            <span className="text-xs text-primary/75">Active Partner</span>
-          </div>
-          <div className="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-1">
-            <strong className="text-sm">Local CDC</strong>
-            <span className="text-xs text-primary/75">New Connection</span>
-          </div>
-        </div>
-      </>
     ),
     rightPanel: (
       <>
-        <h3 className="m-0 text-xl">Partnership Network</h3>
-        <div className="flex flex-col gap-3">
-          <div className="bg-teal-600/12 border-l-4 border-teal-600 p-3 px-4 rounded-lg text-primary text-sm">
-            3 active partnerships in your district
+        <h3 className="m-0 text-xl mb-4">Property Analysis</h3>
+        <div className="text-sm text-primary/75 flex gap-3 items-start mb-4">
+          {aiIcon()}
+          <span>AI analysis complete: This property qualifies for multiple funding programs based on location and income demographics.</span>
+        </div>
+        <div className="space-y-3">
+          <div className="bg-white p-3 rounded-lg border">
+            <div className="font-semibold text-primary mb-1">Eligibility Score</div>
+            <div className="text-2xl font-bold text-teal-600">92%</div>
+            <div className="text-xs text-primary/60">Highly qualified</div>
           </div>
-          <div className="bg-teal-600/12 border-l-4 border-teal-600 p-3 px-4 rounded-lg text-primary text-sm">
-            2 new partner recommendations
+          <div className="bg-white p-3 rounded-lg border">
+            <div className="font-semibold text-primary mb-1">Available Programs</div>
+            <div className="text-lg font-bold text-primary">3</div>
+            <div className="text-xs text-primary/60">Funding sources matched</div>
           </div>
         </div>
       </>
     )
   },
   {
-    title: 'Track Progress & Impact',
-    description: 'Monitor development milestones and measure community impact over time.',
+    title: 'Match Funding',
+    description: 'Available programs for this lot',
     mapOverlay: (
       <>
-        <h3>Project Progress</h3>
-        <div className="flex flex-col gap-2 text-sm mt-4">
-          <div>✅ Site Assessment Complete</div>
-          <div>🔄 Permits in Progress</div>
-          <div>⏳ Construction Pending</div>
-          <div>⏳ Community Benefits Tracking</div>
+        <div className="mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
+              <span className="text-white text-sm">$</span>
+            </div>
+            <div>
+              <div className="font-bold text-lg">Step 2: Match Funding</div>
+              <div className="text-sm text-primary/70">Available programs for this lot</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-blue-50 p-4 rounded-lg mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-blue-600">📊</span>
+            <span className="font-bold text-primary">AI-Powered Matching</span>
+          </div>
+          <div className="text-sm text-primary/70">Funding sources matched based on lot eligibility and project goals.</div>
+        </div>
+
+        <div className="space-y-4">
+          <div className="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg">
+            <div className="font-bold text-primary mb-1">Housing Rehab Program</div>
+            <div className="text-right text-lg font-bold text-green-600 mb-2">$75K Max</div>
+            <div className="text-sm text-primary/70 mb-2">Single-family homes in low-income areas qualify for rehabilitation funding</div>
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-green-600">✓</span>
+              <span className="font-semibold">Eligible - 95% Match</span>
+            </div>
+            <div className="text-xs text-primary/60">Requires 10% local match + Environmental review needed</div>
+          </div>
+
+          <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+            <div className="font-bold text-primary mb-1">Utility Assistance Program</div>
+            <div className="text-right text-sm font-semibold text-blue-600 mb-2">Available</div>
+            <div className="text-sm text-primary/70 mb-2">Infrastructure upgrades and energy efficiency improvements</div>
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-blue-600">✓</span>
+              <span className="font-semibold">Eligible - 88% Match</span>
+            </div>
+            <div className="text-xs text-primary/60">Can stack with rehab program • No local match required</div>
+          </div>
         </div>
       </>
     ),
     rightPanel: (
       <>
-        <h3 className="m-0 text-xl">Impact Metrics</h3>
-        <div className="grid gap-4">
-          <div className="bg-white p-4 rounded-xl shadow-sm">
-            <h4 className="m-0 mb-2 text-base">Jobs Created</h4>
-            <div className="text-2xl font-bold text-teal-600">24</div>
+        <div className="bg-purple-50 border-l-4 border-purple-500 p-4 rounded-r-lg mb-4">
+          <div className="font-bold text-primary mb-1">Housing Stability Program</div>
+          <div className="text-right text-sm font-semibold text-purple-600 mb-2">Secondary</div>
+          <div className="text-sm text-primary/70 mb-2">Eviction prevention and supportive services funding</div>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-purple-600">⏱</span>
+            <span className="font-semibold">Partial Match - 65%</span>
           </div>
-          <div className="bg-white p-4 rounded-xl shadow-sm">
-            <h4 className="m-0 mb-2 text-base">Housing Units</h4>
-            <div className="text-2xl font-bold text-teal-600">8</div>
-          </div>
-          <div className="bg-white p-4 rounded-xl shadow-sm">
-            <h4 className="m-0 mb-2 text-base">Community Investment</h4>
-            <div className="text-2xl font-bold text-teal-600">$2.1M</div>
-          </div>
+          <div className="text-xs text-primary/60">Best suited for multi-family or mixed-use developments</div>
         </div>
-      </>
-    )
-  },
-  {
-    title: 'Generate Reports',
-    description: 'Create comprehensive reports for stakeholders, funders, and community members.',
-    mapOverlay: (
-      <>
-        <h3>Report Dashboard</h3>
-        <ul className="list-none p-0 m-0 grid gap-2 font-semibold text-primary mt-4">
-          <li>📊 Impact Summary</li>
-          <li>💰 Financial Report</li>
-          <li>🏘️ Community Benefits</li>
-          <li>📈 Progress Timeline</li>
-        </ul>
-      </>
-    ),
-    rightPanel: (
-      <>
-        <h3 className="m-0 text-xl">Available Reports</h3>
-        <ul className="list-none p-0 m-0 grid gap-3">
-          <li className="p-3 px-4 rounded-xl bg-teal-600/10 font-semibold text-primary flex justify-between items-center">
-            Quarterly Impact Report
-            <span>📊</span>
-          </li>
-          <li className="p-3 px-4 rounded-xl bg-teal-600/10 font-semibold text-primary flex justify-between items-center">
-            Funder Update
-            <span>💰</span>
-          </li>
-          <li className="p-3 px-4 rounded-xl bg-teal-600/10 font-semibold text-primary flex justify-between items-center">
-            Community Newsletter
-            <span>🏘️</span>
-          </li>
-        </ul>
+
         <div className="text-sm text-primary/75 flex gap-3 items-start">
           {aiIcon()}
-          <span>AI note: Reports are automatically generated based on your project data and can be customized for different audiences.</span>
+          <span>AI analysis found 3 funding programs with $160K+ potential. Stack Housing Rehab + Utility programs for maximum impact.</span>
+        </div>
+      </>
+    )
+  },
+  {
+    title: 'Generate Timeline & Budget',
+    description: 'AI-powered project planning',
+    mapOverlay: (
+      <>
+        <div className="mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
+              <span className="text-white text-sm">📅</span>
+            </div>
+            <div>
+              <div className="font-bold text-lg">Step 3: Generate Timeline & Budget</div>
+              <div className="text-sm text-primary/70">AI-powered project planning</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-purple-50 p-4 rounded-lg mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-purple-600">🤖</span>
+            <span className="font-bold text-primary">AI-Generated Planning</span>
+          </div>
+          <div className="text-sm text-primary/70">Comprehensive project timelines and cost estimates created automatically.</div>
+        </div>
+
+        <div className="bg-green-50 p-4 rounded-lg mb-4">
+          <div className="font-bold text-primary mb-3">Project Budget Summary</div>
+          <div className="grid grid-cols-2 gap-4 mb-3">
+            <div className="bg-white p-3 rounded-lg">
+              <div className="text-xs text-primary/60">Total Cost:</div>
+              <div className="text-lg font-bold text-primary">$385,000</div>
+            </div>
+            <div className="bg-white p-3 rounded-lg">
+              <div className="text-xs text-primary/60">Grant Funding:</div>
+              <div className="text-lg font-bold text-green-600">$275,000</div>
+            </div>
+            <div className="bg-white p-3 rounded-lg">
+              <div className="text-xs text-primary/60">Local Match:</div>
+              <div className="text-lg font-bold text-orange-600">$110,000</div>
+            </div>
+            <div className="bg-white p-3 rounded-lg">
+              <div className="text-xs text-primary/60">Timeline:</div>
+              <div className="text-lg font-bold text-blue-600">18 months</div>
+            </div>
+          </div>
+        </div>
+      </>
+    ),
+    rightPanel: (
+      <>
+        <div className="bg-blue-50 p-4 rounded-lg mb-4">
+          <div className="font-bold text-primary mb-3">5-Phase Project Timeline</div>
+          <div className="space-y-3">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                <span className="text-sm">Grant application</span>
+              </div>
+              <span className="text-sm font-semibold text-blue-600">Month 1-2</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                <span className="text-sm">Environmental review</span>
+              </div>
+              <span className="text-sm font-semibold text-blue-600">Month 3-4</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                <span className="text-sm">Permits & approvals</span>
+              </div>
+              <span className="text-sm font-semibold text-blue-600">Month 5-7</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                <span className="text-sm">Construction phase</span>
+              </div>
+              <span className="text-sm font-semibold text-blue-600">Month 8-16</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                <span className="text-sm">Final inspections</span>
+              </div>
+              <span className="text-sm font-semibold text-blue-600">Month 17-18</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-yellow-50 p-4 rounded-lg">
+          <div className="font-bold text-primary mb-2">Risk Mitigation Strategy</div>
+          <div className="space-y-2 text-sm">
+            <div className="flex items-start gap-2">
+              <span className="text-yellow-600">⚠</span>
+              <span><strong>Historic review buffer:</strong> +2-3 months added to timeline</span>
+            </div>
+            <div className="flex items-start gap-2">
+              <span className="text-yellow-600">⚠</span>
+              <span><strong>Weather considerations:</strong> Construction scheduled months 8-16</span>
+            </div>
+            <div className="flex items-start gap-2">
+              <span className="text-yellow-600">⚠</span>
+              <span><strong>Contingency fund:</strong> 15% of project budget ($57,750)</span>
+            </div>
+          </div>
+        </div>
+      </>
+    )
+  },
+  {
+    title: 'Build Your Project Team',
+    description: 'AI-driven partner matching and task assignment',
+    mapOverlay: (
+      <>
+        <div className="mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+              <span className="text-white text-sm">👥</span>
+            </div>
+            <div>
+              <div className="font-bold text-lg">Step 4: Build Your Project Team</div>
+              <div className="text-sm text-primary/70">AI-driven partner matching and task assignment</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-purple-50 p-4 rounded-lg mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-purple-600">🤖</span>
+            <span className="font-bold text-primary">AI-Powered Team Assembly</span>
+          </div>
+          <div className="text-sm text-primary/70">Our system automates partner matching and task assignment to move your project forward.</div>
+        </div>
+
+        <div className="bg-white p-4 rounded-lg border mb-4">
+          <div className="text-center mb-4">
+            <div className="font-bold text-primary">Project Team Organizational Chart</div>
+          </div>
+          
+          <div className="flex justify-center mb-4">
+            <div className="bg-teal-600 w-16 h-16 rounded-full flex items-center justify-center">
+              <span className="text-white text-2xl">🏠</span>
+            </div>
+          </div>
+          <div className="text-center mb-4">
+            <div className="font-bold text-primary">Lot A-101 Project</div>
+            <div className="text-sm text-teal-600">Housing Rehabilitation Initiative</div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div>
+              <div className="font-semibold text-primary mb-2">Internal Team</div>
+              <div className="space-y-2">
+                <div className="bg-blue-50 p-2 rounded-lg">
+                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-full mx-auto mb-1">
+                    <span className="text-white text-xs">📊</span>
+                  </div>
+                  <div className="font-semibold text-xs">Project Lead</div>
+                  <div className="text-xs text-primary/70">Sarah M.</div>
+                </div>
+                <div className="bg-green-50 p-2 rounded-lg">
+                  <div className="flex items-center justify-center w-8 h-8 bg-green-600 rounded-full mx-auto mb-1">
+                    <span className="text-white text-xs">$</span>
+                  </div>
+                  <div className="font-semibold text-xs">Finance Manager</div>
+                  <div className="text-xs text-primary/70">Mike K.</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="font-semibold text-primary mb-2">External Partners</div>
+              <div className="space-y-2">
+                <div className="bg-orange-50 p-2 rounded-lg">
+                  <div className="flex items-center justify-center w-8 h-8 bg-orange-600 rounded-full mx-auto mb-1">
+                    <span className="text-white text-xs">🤝</span>
+                  </div>
+                  <div className="font-semibold text-xs">Community Partner</div>
+                  <div className="text-xs text-primary/70">Local CDC</div>
+                </div>
+                <div className="bg-purple-50 p-2 rounded-lg">
+                  <div className="flex items-center justify-center w-8 h-8 bg-purple-600 rounded-full mx-auto mb-1">
+                    <span className="text-white text-xs">🔨</span>
+                  </div>
+                  <div className="font-semibold text-xs">Contractor</div>
+                  <div className="text-xs text-primary/70">ABC Build</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="font-semibold text-primary mb-2">Support Services</div>
+              <div className="space-y-2">
+                <div className="bg-blue-50 p-2 rounded-lg">
+                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-full mx-auto mb-1">
+                    <span className="text-white text-xs">🎓</span>
+                  </div>
+                  <div className="font-semibold text-xs">Education Services</div>
+                  <div className="text-xs text-primary/70">Literacy Program</div>
+                </div>
+                <div className="bg-teal-50 p-2 rounded-lg">
+                  <div className="flex items-center justify-center w-8 h-8 bg-teal-600 rounded-full mx-auto mb-1">
+                    <span className="text-white text-xs">👥</span>
+                  </div>
+                  <div className="font-semibold text-xs">Community Services</div>
+                  <div className="text-xs text-primary/70">Outreach Team</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </>
+    ),
+    rightPanel: (
+      <>
+        <div className="grid grid-cols-4 gap-4 mb-4 text-center">
+          <div>
+            <div className="text-2xl font-bold text-primary">2</div>
+            <div className="text-xs text-primary/70">Internal Staff</div>
+          </div>
+          <div>
+            <div className="text-2xl font-bold text-primary">2</div>
+            <div className="text-xs text-primary/70">External Partners</div>
+          </div>
+          <div>
+            <div className="text-2xl font-bold text-primary">2</div>
+            <div className="text-xs text-primary/70">Support Services</div>
+          </div>
+          <div>
+            <div className="text-2xl font-bold text-primary">6</div>
+            <div className="text-xs text-primary/70">Total Team Members</div>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <div className="font-bold text-primary mb-2">Automated Task Assignments</div>
+          <div className="space-y-2 text-sm">
+            <div className="flex items-center gap-2">
+              <span className="text-blue-600">✓</span>
+              <span>Grant application prep → Sarah M.</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-green-600">✓</span>
+              <span>Budget & match funding → Mike K.</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div className="font-bold text-primary mb-2">Partner Recommendations</div>
+          <div className="space-y-2 text-sm">
+            <div className="flex items-center gap-2">
+              <span className="text-orange-600">👥</span>
+              <span>Community outreach → Local CDC</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-purple-600">💜</span>
+              <span>Financial literacy → Education Center</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-teal-600">📍</span>
+              <span>Food assistance → Local Food Bank</span>
+            </div>
+          </div>
+        </div>
+      </>
+    )
+  },
+  {
+    title: 'Connect to Vision Plan',
+    description: 'Lot A-101 Progress',
+    mapOverlay: (
+      <>
+        <div className="mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center">
+              <span className="text-white text-sm">📈</span>
+            </div>
+            <div>
+              <div className="font-bold text-lg">Step 5: Connect to Vision Plan</div>
+              <div className="text-sm text-primary/70">Lot A-101 Progress</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-purple-50 p-4 rounded-lg mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-purple-600">💡</span>
+            <span className="font-bold text-primary">Automated insights generated from your vision plan.</span>
+          </div>
+          <div className="text-sm text-primary/70">Our AI compares your progress against your neighborhood's goals, keeping you accountable and ahead of schedule.</div>
+        </div>
+
+        <div className="mb-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-teal-600">🎯</span>
+            <div className="font-bold text-primary">Community Vision Progress</div>
+          </div>
+          
+          <div className="space-y-3">
+            <div>
+              <div className="flex justify-between items-center mb-1">
+                <span className="text-sm font-medium">Affordable Housing Units</span>
+                <span className="font-bold text-teal-600">68%</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-teal-600 h-2 rounded-full" style={{width: '68%'}}></div>
+              </div>
+              <div className="text-xs text-primary/60 mt-1">34 of 50 units completed</div>
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-1">
+                <span className="text-sm font-medium">Green Infrastructure</span>
+                <span className="font-bold text-green-600">82%</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-green-600 h-2 rounded-full" style={{width: '82%'}}></div>
+              </div>
+              <div className="text-xs text-primary/60 mt-1">8 of 10 sustainability goals met</div>
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-1">
+                <span className="text-sm font-medium">Community Services</span>
+                <span className="font-bold text-red-500">45%</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-red-500 h-2 rounded-full" style={{width: '45%'}}></div>
+              </div>
+              <div className="text-xs text-primary/60 mt-1">3 of 7 services established</div>
+            </div>
+          </div>
+        </div>
+      </>
+    ),
+    rightPanel: (
+      <>
+        <div className="mb-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-green-600">✓</span>
+            <div className="font-bold text-primary">Key Milestones</div>
+          </div>
+          
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+              <span className="text-green-600">✓</span>
+              <div>
+                <div className="font-semibold text-sm">Grant application approved</div>
+                <div className="text-xs text-green-600">Completed 2 days early</div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+              <span className="text-green-600">✓</span>
+              <div>
+                <div className="font-semibold text-sm">Environmental review</div>
+                <div className="text-xs text-green-600">Completed on schedule</div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+              <span className="text-blue-600">●</span>
+              <div>
+                <div className="font-semibold text-sm">Site inspection in progress</div>
+                <div className="text-xs text-blue-600">On track for completion</div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
+              <span className="text-gray-400">○</span>
+              <div>
+                <div className="font-semibold text-sm">Construction permits</div>
+                <div className="text-xs text-primary/60">Scheduled: Next week</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-green-600">$</span>
+            <div className="font-bold text-primary">Funding Utilization</div>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4 mb-3">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-green-600">$198K</div>
+              <div className="text-xs text-primary/60">Spent</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary">$275K</div>
+              <div className="text-xs text-primary/60">Awarded</div>
+            </div>
+          </div>
+          
+          <div className="w-full bg-gray-200 rounded-full h-3 mb-2">
+            <div className="bg-green-600 h-3 rounded-full" style={{width: '72%'}}></div>
+          </div>
+          <div className="flex justify-between text-sm">
+            <span className="text-green-600 font-semibold">72% utilized</span>
+            <span className="text-primary/60">$77K remaining</span>
+          </div>
         </div>
       </>
     )
@@ -497,11 +875,11 @@ export default function MapWalkthroughSection() {
               {/* Instructional Tooltip */}
               <div className="absolute bottom-6 left-6 bg-white/95 text-primary p-4 px-5 rounded-xl font-semibold shadow-xl max-w-xs">
                 <div className="text-sm font-bold mb-1">
-                  {currentStep === 0 && "🎯 Property Selected"}
-                  {currentStep === 1 && "💰 Analyzing Funding"}
-                  {currentStep === 2 && "🤝 Finding Partners"}
-                  {currentStep === 3 && "📈 Tracking Progress"}
-                  {currentStep === 4 && "📊 Generating Reports"}
+                  {currentStep === 0 && "🎯 Lot A-101 Selected"}
+                  {currentStep === 1 && "💰 Funding Analysis Complete"}
+                  {currentStep === 2 && "📅 AI Planning Generated"}
+                  {currentStep === 3 && "👥 Team Assembly Ready"}
+                  {currentStep === 4 && "📈 Vision Plan Connected"}
                 </div>
                 <div className="text-xs">
                   {steps[currentStep].description}
