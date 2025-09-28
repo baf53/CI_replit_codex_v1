@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "react-router-dom";
 import collectiveImpactLogo from "@assets/05 ColorLogoLong_1759023508812.jpg";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [, setLocation] = useLocation();
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -24,9 +23,8 @@ export default function Navigation() {
   };
 
   const handleLoginClick = () => {
-    console.log('Login clicked - navigating to dashboard');
+    console.log('Login clicked - navigating to signin');
     setIsMobileMenuOpen(false);
-    setLocation('/dashboard');
   };
 
   return (
@@ -72,14 +70,13 @@ export default function Navigation() {
             >
               Request Demo
             </Button>
-            <Button 
-              onClick={handleLoginClick}
-              variant="outline"
-              className="px-6"
+            <Link
+              to="/signin"
+              className="rounded-lg px-4 py-2 font-medium bg-teal-600 text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-400"
               data-testid="button-login"
             >
               Login
-            </Button>
+            </Link>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -128,14 +125,13 @@ export default function Navigation() {
                 >
                   Request Demo
                 </Button>
-                <Button 
-                  onClick={handleLoginClick}
-                  variant="outline"
-                  className="w-full"
+                <Link
+                  to="/signin"
+                  className="block w-full text-center rounded-lg px-4 py-2 font-medium bg-teal-600 text-white hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-400"
                   data-testid="mobile-button-login"
                 >
                   Login
-                </Button>
+                </Link>
               </div>
             </div>
           </div>
