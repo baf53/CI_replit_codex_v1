@@ -885,16 +885,19 @@ export default function MapWalkthroughSection() {
                   {steps[currentStep].description}
                 </div>
               </div>
-
-              {/* Property Info Overlay */}
-              <div className="absolute top-6 left-6 bg-white/95 text-primary p-4 rounded-xl max-w-sm shadow-xl">
-                {steps[currentStep].mapOverlay}
-              </div>
             </div>
 
-            {/* Right Panel */}
+            {/* Right Panel - Consolidated Information */}
             <div className="bg-white/90 rounded-2xl p-8 flex flex-col gap-6 shadow-xl">
-              {steps[currentStep].rightPanel}
+              {/* Step Details */}
+              <div className="border-b pb-4">
+                {steps[currentStep].mapOverlay}
+              </div>
+              
+              {/* Additional Information */}
+              <div>
+                {steps[currentStep].rightPanel}
+              </div>
             </div>
           </div>
 
