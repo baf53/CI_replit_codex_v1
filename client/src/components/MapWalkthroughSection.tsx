@@ -566,46 +566,63 @@ const getSteps = (expandedGrants: Record<string, boolean>, toggleGrantExpansion:
           <div className="text-sm text-primary/70">Our AI compares your progress against your neighborhood's goals, keeping you accountable and ahead of schedule.</div>
         </div>
 
-        <div className="mb-4">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-teal-600">🎯</span>
-            <div className="font-bold text-primary">Community Vision Progress</div>
-          </div>
-          
-          <div className="space-y-3">
-            <div>
-              <div className="flex justify-between items-center mb-1">
-                <span className="text-sm font-medium">Affordable Housing Units</span>
-                <span className="font-bold text-teal-600">68%</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div className="bg-teal-600 h-2 rounded-full" style={{width: '68%'}}></div>
-              </div>
-              <div className="text-xs text-primary/60 mt-1">34 of 50 units completed</div>
+        <div className="bg-white border border-gray-200 rounded-lg mb-4">
+          <button 
+            onClick={() => toggleGrantExpansion('community-vision')}
+            className="w-full p-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+            data-testid="dropdown-community-vision"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-teal-600">🎯</span>
+              <div className="font-bold text-primary">Community Vision Progress</div>
             </div>
+            <svg 
+              className={`w-4 h-4 text-primary transition-transform ${expandedGrants['community-vision'] ? 'rotate-180' : ''}`}
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {expandedGrants['community-vision'] && (
+            <div className="px-4 pb-4 border-t border-gray-200">
+              <div className="space-y-4 mt-4">
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-sm font-medium">Affordable Housing Units</span>
+                    <span className="font-bold text-teal-600">68%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="bg-teal-600 h-2 rounded-full" style={{width: '68%'}}></div>
+                  </div>
+                  <div className="text-xs text-primary/60 mt-1">34 of 50 units completed</div>
+                </div>
 
-            <div>
-              <div className="flex justify-between items-center mb-1">
-                <span className="text-sm font-medium">Green Infrastructure</span>
-                <span className="font-bold text-green-600">82%</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div className="bg-green-600 h-2 rounded-full" style={{width: '82%'}}></div>
-              </div>
-              <div className="text-xs text-primary/60 mt-1">8 of 10 sustainability goals met</div>
-            </div>
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-sm font-medium">Green Infrastructure</span>
+                    <span className="font-bold text-green-600">82%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="bg-green-600 h-2 rounded-full" style={{width: '82%'}}></div>
+                  </div>
+                  <div className="text-xs text-primary/60 mt-1">8 of 10 sustainability goals met</div>
+                </div>
 
-            <div>
-              <div className="flex justify-between items-center mb-1">
-                <span className="text-sm font-medium">Community Services</span>
-                <span className="font-bold text-red-500">45%</span>
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-sm font-medium">Community Services</span>
+                    <span className="font-bold text-red-500">45%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="bg-red-500 h-2 rounded-full" style={{width: '45%'}}></div>
+                  </div>
+                  <div className="text-xs text-primary/60 mt-1">3 of 7 services established</div>
+                </div>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div className="bg-red-500 h-2 rounded-full" style={{width: '45%'}}></div>
-              </div>
-              <div className="text-xs text-primary/60 mt-1">3 of 7 services established</div>
             </div>
-          </div>
+          )}
         </div>
       </>
     ),
